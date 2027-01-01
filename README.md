@@ -7,7 +7,7 @@ Source for <https://jtstopas.github.io>, a portfolio site built with [Quarto](ht
 | Path | What it is |
 | --- | --- |
 | `index.qmd`, `projects.qmd`, `about.qmd` | Page sources. Edit these. |
-| `retail-sales-projection.qmd`, `safety-stock-pooling.qmd`, `sourcing-under-uncertainty.qmd` | Case-study pages, linked from Projects and Home. |
+| `retail-sales-projection.qmd`, `safety-stock-pooling.qmd`, `sourcing-under-uncertainty.qmd`, `market-call-evaluation.qmd` | Case-study pages, linked from Projects and Home. |
 | `_quarto.yml` | Site title, navigation, footer. |
 | `custom.scss` | Colors, type and layout. |
 | `files/` | Project reports, notebooks and the resume PDF. |

@@ -98,18 +98,81 @@
     "text": "Limits\n\nOne year of data and one category. Seasonal swings are mixed into the trend.\nThe nine weeks were removed by eye, not by a statistical rule.\nR² was the only measure of fit. The models were not tested on weeks held back from the fit.\n\n\nAcademic project, University of Massachusetts Lowell. The analysis was built in Excel; the chart is redrawn from the data for this page. The original write-up is available as a full report (PDF).\n\n\n← All projects"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Jason Theodore Stopas",
+    "objectID": "market-call-evaluation.html",
+    "href": "market-call-evaluation.html",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
     "section": "",
-    "text": "Business Operations | Forecasting | Demand & Supply Planning Analyst\n\nOperator turned analyst. Ran field operations in marine response, agriculture, and construction before completing an MS in Applied Business Analytics (Boston University); CPIM in progress, exam Spring 2027. Applies forecasting, regression, and scenario modeling to planning problems using Excel, SQL, and Python with AI-assisted development.\n\nView projects About me"
+    "text": "Forecast evaluation Naive baseline Data pipeline Python Independent project · 2026"
   },
   {
-    "objectID": "index.html#selected-work",
-    "href": "index.html#selected-work",
-    "title": "Jason Theodore Stopas",
-    "section": "Selected work",
-    "text": "Selected work\n\n\nWeekly retail sales projection\nForecasting Trend models\nThree trend models fit a year of weekly sales almost equally well, then diverge. Which one to plan against, and why it is not the best-fitting one.\nRead the case study\n\n\nSafety stock and risk pooling\nInventory planning Safety stock\nStock 40 finished configurations or 5 blank colors? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model\nOrder quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.\nRead the case study\n\n\n\nAll projects →"
+    "objectID": "market-call-evaluation.html#the-question",
+    "href": "market-call-evaluation.html#the-question",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "The question",
+    "text": "The question\nThe system writes a market brief four times each trading day. Each brief proposes a few option trade ideas: a stock, a direction (up or down) and a confidence label. Every call is written to a log.\nAfter nine months the log held 1,287 calls. Two questions followed:\n\nDo the calls beat a naive baseline?\nIs the log measuring the right thing?"
+  },
+  {
+    "objectID": "market-call-evaluation.html#the-system",
+    "href": "market-call-evaluation.html#the-system",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "The system",
+    "text": "The system\n\n\n\nThe system runs unattended on a cloud server. On each run it collects quotes, option chains, news and the macro calendar for a fixed watchlist, and computes rolling correlations between the tickers. A language model writes the brief from those inputs. The run then saves the brief with the exact inputs it was written from, logs the calls and sends the brief by email with a short phone alert.\nIf the data connection is down or a live quote cannot be read, the run stops and sends an alert. It does not write a brief from stale data."
+  },
+  {
+    "objectID": "market-call-evaluation.html#method",
+    "href": "market-call-evaluation.html#method",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "Method",
+    "text": "Method\n\nFreeze the data. Work on a copy of the log. The analysis never writes to the original, and a checksum confirms the copy is unchanged afterwards.\nScore every call the same way. Measure the stock’s move in the called direction at three fixed points: about one hour after the call, the same day’s close and the next trading day’s close. A call made before the market opens is measured from the opening price, the first price that could have been traded.\nCount each idea once. Later briefs often repeat an earlier call from the same day. The headline figures use the first call per stock and direction each day: 845 of the 1,287.\nCompare with naive baselines. A coin flip is right 50% of the time. The stocks simply rose on about 48% of these occasions.\nRespect the clustering. Calls made on the same day rise and fall together, so they are not independent. The 95% intervals are found by resampling whole trading days, not single calls.\nCut by segment. Time of day, direction, confidence label, month and version of the system."
+  },
+  {
+    "objectID": "market-call-evaluation.html#results",
+    "href": "market-call-evaluation.html#results",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "Results",
+    "text": "Results\n\n\n\n\nFirst call per stock and direction each day, April 1 to December 29, 2026. Lines show 95% intervals from resampling whole trading days.\n\n\n\n\n\nMeasure\nResult\nCoin flip\n\n\n\n\nRight about 1 hour later\n49.1%\n50%\n\n\nRight at the same day’s close\n50.5%\n50%\n\n\nRight at the next day’s close\n51.0%\n50%\n\n\nAverage gain when right, held to the close\n+1.87%\n\n\n\nAverage loss when wrong, held to the close\n−1.84%\n\n\n\nGain divided by loss\n1.02\n1.00"
+  },
+  {
+    "objectID": "market-call-evaluation.html#reading-the-result",
+    "href": "market-call-evaluation.html#reading-the-result",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "Reading the result",
+    "text": "Reading the result\nThere is no edge in this log. All three intervals include 50%. Wins and losses were also the same size, so the calls were not making up in magnitude what they lacked in direction.\nThe confidence label carried no information. High-confidence calls were right 53.2% of the time at the next close and low-confidence calls 47.8%, but the intervals overlap heavily, and at the same day’s close the order reverses (49.6% against 52.4%).\nNo segment shows an edge. The calls were cut 21 ways (time of day, direction, confidence, month, version) at three horizons. No cut is above 50% with an interval clear of it. Three have intervals below 50%, the weakest being calls made at 15:30 and checked at the next close: 35.5% right on 62 calls. At a 95% level, about three misses in some 60 cuts is what chance alone would produce.\nMore of the same data will not settle it. Telling a 55% hit rate from 50% needs about 780 independent calls. These calls cluster by day, so the real requirement is higher."
+  },
+  {
+    "objectID": "market-call-evaluation.html#the-measurement-was-wrong-too",
+    "href": "market-call-evaluation.html#the-measurement-was-wrong-too",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "The measurement was wrong too",
+    "text": "The measurement was wrong too\nThe system’s own scorecard had been grading each call once, at 15:30 on the day it was made, and counting a win only if the stock had moved 3% the called way. Checking that against the briefs themselves turned up a second problem: the log did not record what the briefs said.\n\nThe horizon did not match. The briefs named option contracts that typically expired three to four trading days out. The scorecard graded the same afternoon. Only about one call in ten moved 3% the called way by the close, so the scorecard’s win rate said little about whether the direction was right.\nEntries were conditional in the brief and unconditional in the log. Nearly every entry named a price level, such as “below $625 in the first 30 minutes”. The log recorded the price at the moment the brief ran, as if the trade had been entered.\nA second model call did the logging. It read a 2,000-character slice of the brief. That section ran longer than 2,000 characters in 28% of briefs, so later calls in a long brief were often missed.\nRepeats were not linked. 34% of logged rows restated an earlier call from the same day, with nothing to tie them to it.\nNo call left no record. A brief that deliberately made no call and a run whose logging failed looked the same.\n\nSo the result above answers a narrower question than the one that matters: whether the stock moved the called way from the moment the brief ran. The call as the brief stated it, with its entry level, target, stop and horizon, had never been recorded in a form that could be tested."
+  },
+  {
+    "objectID": "market-call-evaluation.html#the-redesign",
+    "href": "market-call-evaluation.html#the-redesign",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "The redesign",
+    "text": "The redesign\nThe record is being rebuilt around a few rules:\n\nThe forecast is stated in checkable terms when it is made. Each call carries its entry condition, target level, invalidation level, horizon date and a probability. Every scored field is a price, a date, a time, a fixed category or a probability.\nThe same model response that writes the brief writes the record. No second step interprets the first.\nEvery run leaves one record, including runs that make no call, so abstaining is visible and a missing record means a failure.\nThe log holds claims only. Outcomes are computed separately, and the log is never rewritten.\nScoring against a baseline is defined in advance: whether the call entered, whether the target or the invalidation level came first, and a calibration table comparing stated probabilities with what happened.\n\nAs of January 2027 the new record is built and under test, and is not yet live."
+  },
+  {
+    "objectID": "market-call-evaluation.html#checking-the-inputs-before-trusting-them",
+    "href": "market-call-evaluation.html#checking-the-inputs-before-trusting-them",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "Checking the inputs before trusting them",
+    "text": "Checking the inputs before trusting them\nThe next version of the brief ranks each idea on a few yes-or-no inputs. Each input that could be tested on history was tested before being relied on.\n\n\n\n\nMedian across 37 tickers and 492 trading days, January 2025 to December 2026.\n\nVolume pace was biased by time of day. The system judged whether a stock was trading heavily by comparing volume so far with the average full day’s volume, scaled by the share of the session elapsed. Volume is not spread evenly through the day. By 10:30, 15% of the session has passed but the median stock has done 28% of its volume, so a straight-line pace reads “heavy” on most mornings and “light” late in the day. A pace measured against the same time of day on earlier sessions removes the bias.\nMomentum did not persist. Across two years of hourly prices, a stock that was up or down 1% or more at the time of a brief finished the day further in the same direction about half the time (48% to 50%, depending on the time of day).\nNews did not change that. The test was fixed before the data was examined: among moves of 1% or more at the 10:30 and 12:30 briefs, does the move continue to the close more often when a fresh headline names the company and is about something other than the price move itself? Across about 270,000 headlines from 2026 and about 11,400 cases, it continued 49.7% of the time with such a headline and 50.8% without."
+  },
+  {
+    "objectID": "market-call-evaluation.html#what-this-has-to-do-with-planning",
+    "href": "market-call-evaluation.html#what-this-has-to-do-with-planning",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "What this has to do with planning",
+    "text": "What this has to do with planning\nThe subject is markets, but the work is forecast evaluation, and the same questions apply to a demand forecast.\n\n\n\n\n\n\n\n\nIn this project\nIn demand planning\n\n\n\n\nCalls scored against a coin flip and “the stock just rose”\nForecast value added against a naive forecast\n\n\nA scorecard grading at the wrong horizon\nAccuracy measured at the wrong lag\n\n\nHit rate by time of day, confidence and month\nError and bias by product family, region and planner\n\n\nA straight-line volume pace that misreads the morning\nMonth-to-date sales phased evenly instead of by profile\n\n\nA confidence label that predicted nothing\nManual overrides that do not improve the forecast\n\n\nA log that is never rewritten, with one record per run\nA forecast history kept as it was published"
+  },
+  {
+    "objectID": "market-call-evaluation.html#limits",
+    "href": "market-call-evaluation.html#limits",
+    "title": "Does the forecast beat a coin flip? Nine months of automated market calls",
+    "section": "Limits",
+    "text": "Limits\n\nThe results measure the direction of the stock, not the option. No option prices, spreads or fills are included.\nThe calls are scored from the moment the brief ran, not from the entry condition the brief stated.\nNine months is one stretch of market conditions, and the system’s instructions changed twice within it.\nPrices are hourly bars from a public source. A call is matched to the first hourly close at least 60 minutes later, a median of 77 minutes.\nThe figures for what the briefs said come from pattern matching on free text and are approximate.\n\n\nIndependent project, 2026. Built in Python with a brokerage market-data API and a large language model API, and run on a schedule on a cloud server. The code is in a private repository; this page reports aggregate results only. Nothing here is investment advice.\n\n\n← All projects"
   },
   {
     "objectID": "about.html",
@@ -147,11 +210,25 @@
     "text": "Tools and methods\nExcel (modeling, Power Query, Solver, pivot tables) · SQL · Python (pandas, scikit-learn) via AI-assisted development · Forecasting · Regression · Scenario modeling"
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jason Theodore Stopas",
+    "section": "",
+    "text": "Business Operations | Forecasting | Demand & Supply Planning Analyst\n\nOperator turned analyst. Ran field operations in marine response, agriculture, and construction before completing an MS in Applied Business Analytics (Boston University); CPIM in progress, exam Spring 2027. Applies forecasting, regression, and scenario modeling to planning problems using Excel, SQL, and Python with AI-assisted development.\n\nView projects About me"
+  },
+  {
+    "objectID": "index.html#selected-work",
+    "href": "index.html#selected-work",
+    "title": "Jason Theodore Stopas",
+    "section": "Selected work",
+    "text": "Selected work\n\n\nWeekly retail sales projection\nForecasting Trend models\nThree trend models fit a year of weekly sales almost equally well, then diverge. Which one to plan against, and why it is not the best-fitting one.\nRead the case study\n\n\nSafety stock and risk pooling\nInventory planning Safety stock\nStock 40 finished configurations or 5 blank colors? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model\nOrder quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.\nRead the case study\n\n\n\nAll projects →"
+  },
+  {
     "objectID": "projects.html",
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Academic projects in supply planning, forecasting, regression, SQL and product design."
+    "text": "Academic and independent projects in supply planning, forecasting, regression, SQL and product design."
   },
   {
     "objectID": "projects.html#demand-and-supply-planning",
@@ -159,6 +236,13 @@
     "title": "Projects",
     "section": "Demand and supply planning",
     "text": "Demand and supply planning\n\n\nWeekly retail sales projection\nForecasting Trend models Excel Academic project\nWhich trend should a store plan against? Linear, exponential and logarithmic models fit a year of weekly sales almost equally well, yet six weeks ahead their projections are about $700 a week apart. The recommendation is the linear trend, not the best-fitting one.\nRead the case study · Full report (PDF, 8 pages)\n\n\nSafety stock and risk pooling\nInventory planning Safety stock Excel Academic project\nShould a store stock 40 finished configurations or 5 blank colors and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model Excel Academic project\nOrder quantity and expected profit for four suppliers with different costs, yields and lead times, tested across holding rates of 10% to 30%. One supplier leads at every rate, and it is neither the cheapest nor the fastest.\nRead the case study"
+  },
+  {
+    "objectID": "projects.html#independent-projects",
+    "href": "projects.html#independent-projects",
+    "title": "Projects",
+    "section": "Independent projects",
+    "text": "Independent projects\n\n\nDoes the forecast beat a coin flip?\nForecast evaluation Naive baseline Data pipeline Python Independent project\nA system I built logged 1,287 directional market calls over nine months. Rescored at fixed horizons against a coin flip, they were right 49% to 51% of the time, and the confidence labels predicted nothing. The review also showed the log was not recording what the system said, which led to a redesigned record.\nRead the case study"
   },
   {
     "objectID": "projects.html#forecasting-and-regression",

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Does the forecast beat a coin flip? Nine months of automated market calls – Jason Stopas</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-adc6a6517e88484d793ea3876bf14ee1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Jason Stopas</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/jason-stopas555/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jtstopas"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Does the forecast beat a coin flip? Nine months of automated market calls</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="case-meta">
+<p><span class="tag">Forecast evaluation</span> <span class="tag">Naive baseline</span> <span class="tag">Data pipeline</span> <span class="tag">Python</span> <span class="tag plain">Independent project · 2026</span></p>
+</div>
+<div class="result-box">
+<p><span class="result-label">Result</span> A system I built logged 1,287 directional calls on stocks over nine months. Rescored at fixed horizons, the calls were right 49.1% to 51.0% of the time, which cannot be told apart from a coin flip, and its high-confidence calls did no better than its low-confidence ones. The review also found that the log was not recording what the system actually said, so the record was redesigned before any further claim about accuracy.</p>
+</div>
+<section id="the-question" class="level2">
+<h2 data-anchor-id="the-question">The question</h2>
+<p>The system writes a market brief four times each trading day. Each brief proposes a few option trade ideas: a stock, a direction (up or down) and a confidence label. Every call is written to a log.</p>
+<p>After nine months the log held 1,287 calls. Two questions followed:</p>
+<ol type="1">
+<li>Do the calls beat a naive baseline?</li>
+<li>Is the log measuring the right thing?</li>
+</ol>
+</section>
+<section id="the-system" class="level2">
+<h2 data-anchor-id="the-system">The system</h2>
+<div class="chart">
+<p><img src="images/charts/market-pipeline.svg" class="img-fluid" alt="Diagram of four stages. Inputs: quotes and option chains, news and macro calendar, rolling correlations, volume pace. Brief: a language model writes the brief from the inputs, four runs each trading day, and the run stops on bad inputs. Record: the brief and its inputs are saved, each call is logged with time, price and confidence, and an email and phone alert are sent. Evaluation: calls are rescored offline at fixed horizons, compared with a coin flip, and the inputs are audited on history."></p>
+</div>
+<p>The system runs unattended on a cloud server. On each run it collects quotes, option chains, news and the macro calendar for a fixed watchlist, and computes rolling correlations between the tickers. A language model writes the brief from those inputs. The run then saves the brief with the exact inputs it was written from, logs the calls and sends the brief by email with a short phone alert.</p>
+<p>If the data connection is down or a live quote cannot be read, the run stops and sends an alert. It does not write a brief from stale data.</p>
+</section>
+<section id="method" class="level2">
+<h2 data-anchor-id="method">Method</h2>
+<ol type="1">
+<li><strong>Freeze the data.</strong> Work on a copy of the log. The analysis never writes to the original, and a checksum confirms the copy is unchanged afterwards.</li>
+<li><strong>Score every call the same way.</strong> Measure the stock’s move in the called direction at three fixed points: about one hour after the call, the same day’s close and the next trading day’s close. A call made before the market opens is measured from the opening price, the first price that could have been traded.</li>
+<li><strong>Count each idea once.</strong> Later briefs often repeat an earlier call from the same day. The headline figures use the first call per stock and direction each day: 845 of the 1,287.</li>
+<li><strong>Compare with naive baselines.</strong> A coin flip is right 50% of the time. The stocks simply rose on about 48% of these occasions.</li>
+<li><strong>Respect the clustering.</strong> Calls made on the same day rise and fall together, so they are not independent. The 95% intervals are found by resampling whole trading days, not single calls.</li>
+<li><strong>Cut by segment.</strong> Time of day, direction, confidence label, month and version of the system.</li>
+</ol>
+</section>
+<section id="results" class="level2">
+<h2 data-anchor-id="results">Results</h2>
+<div class="chart">
+<p><img src="images/charts/market-calls-hit-rate.svg" class="img-fluid" alt="Dot and interval chart against a 50% coin-flip line. All calls: 49.1% right about one hour later (782 calls), 50.5% at the same day's close (842 calls), 51.0% at the next day's close (841 calls). By confidence label at the next day's close: high 53.2% (141 calls), medium 52.1% (447 calls), low 47.8% (253 calls). Every interval crosses 50%."></p>
+</div>
+<div class="chart-note">
+<p>First call per stock and direction each day, April 1 to December 29, 2026. Lines show 95% intervals from resampling whole trading days.</p>
+</div>
+<div class="table-wrap">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: right;">Result</th>
+<th style="text-align: right;">Coin flip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Right about 1 hour later</td>
+<td style="text-align: right;">49.1%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Right at the same day’s close</td>
+<td style="text-align: right;">50.5%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Right at the next day’s close</td>
+<td style="text-align: right;">51.0%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Average gain when right, held to the close</td>
+<td style="text-align: right;">+1.87%</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Average loss when wrong, held to the close</td>
+<td style="text-align: right;">−1.84%</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gain divided by loss</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="reading-the-result" class="level2">
+<h2 data-anchor-id="reading-the-result">Reading the result</h2>
+<p><strong>There is no edge in this log.</strong> All three intervals include 50%. Wins and losses were also the same size, so the calls were not making up in magnitude what they lacked in direction.</p>
+<p><strong>The confidence label carried no information.</strong> High-confidence calls were right 53.2% of the time at the next close and low-confidence calls 47.8%, but the intervals overlap heavily, and at the same day’s close the order reverses (49.6% against 52.4%).</p>
+<p><strong>No segment shows an edge.</strong> The calls were cut 21 ways (time of day, direction, confidence, month, version) at three horizons. No cut is above 50% with an interval clear of it. Three have intervals below 50%, the weakest being calls made at 15:30 and checked at the next close: 35.5% right on 62 calls. At a 95% level, about three misses in some 60 cuts is what chance alone would produce.</p>
+<p><strong>More of the same data will not settle it.</strong> Telling a 55% hit rate from 50% needs about 780 independent calls. These calls cluster by day, so the real requirement is higher.</p>
+</section>
+<section id="the-measurement-was-wrong-too" class="level2">
+<h2 data-anchor-id="the-measurement-was-wrong-too">The measurement was wrong too</h2>
+<p>The system’s own scorecard had been grading each call once, at 15:30 on the day it was made, and counting a win only if the stock had moved 3% the called way. Checking that against the briefs themselves turned up a second problem: the log did not record what the briefs said.</p>
+<ul>
+<li><strong>The horizon did not match.</strong> The briefs named option contracts that typically expired three to four trading days out. The scorecard graded the same afternoon. Only about one call in ten moved 3% the called way by the close, so the scorecard’s win rate said little about whether the direction was right.</li>
+<li><strong>Entries were conditional in the brief and unconditional in the log.</strong> Nearly every entry named a price level, such as “below $625 in the first 30 minutes”. The log recorded the price at the moment the brief ran, as if the trade had been entered.</li>
+<li><strong>A second model call did the logging.</strong> It read a 2,000-character slice of the brief. That section ran longer than 2,000 characters in 28% of briefs, so later calls in a long brief were often missed.</li>
+<li><strong>Repeats were not linked.</strong> 34% of logged rows restated an earlier call from the same day, with nothing to tie them to it.</li>
+<li><strong>No call left no record.</strong> A brief that deliberately made no call and a run whose logging failed looked the same.</li>
+</ul>
+<p>So the result above answers a narrower question than the one that matters: whether the stock moved the called way from the moment the brief ran. The call as the brief stated it, with its entry level, target, stop and horizon, had never been recorded in a form that could be tested.</p>
+</section>
+<section id="the-redesign" class="level2">
+<h2 data-anchor-id="the-redesign">The redesign</h2>
+<p>The record is being rebuilt around a few rules:</p>
+<ol type="1">
+<li><strong>The forecast is stated in checkable terms when it is made.</strong> Each call carries its entry condition, target level, invalidation level, horizon date and a probability. Every scored field is a price, a date, a time, a fixed category or a probability.</li>
+<li><strong>The same model response that writes the brief writes the record.</strong> No second step interprets the first.</li>
+<li><strong>Every run leaves one record,</strong> including runs that make no call, so abstaining is visible and a missing record means a failure.</li>
+<li><strong>The log holds claims only.</strong> Outcomes are computed separately, and the log is never rewritten.</li>
+<li><strong>Scoring against a baseline is defined in advance:</strong> whether the call entered, whether the target or the invalidation level came first, and a calibration table comparing stated probabilities with what happened.</li>
+</ol>
+<p>As of January 2027 the new record is built and under test, and is not yet live.</p>
+</section>
+<section id="checking-the-inputs-before-trusting-them" class="level2">
+<h2 data-anchor-id="checking-the-inputs-before-trusting-them">Checking the inputs before trusting them</h2>
+<p>The next version of the brief ranks each idea on a few yes-or-no inputs. Each input that could be tested on history was tested before being relied on.</p>
+<div class="chart">
+<p><img src="images/charts/market-volume-pace.svg" class="img-fluid" alt="Bar chart comparing the share of the trading session elapsed with the share of the day's volume already traded. At 10:30, 15% of the session has elapsed and 28% of volume is done. At 12:30, 46% and 56%. At 15:30, 92% and 87%."></p>
+</div>
+<div class="chart-note">
+<p>Median across 37 tickers and 492 trading days, January 2025 to December 2026.</p>
+</div>
+<p><strong>Volume pace was biased by time of day.</strong> The system judged whether a stock was trading heavily by comparing volume so far with the average full day’s volume, scaled by the share of the session elapsed. Volume is not spread evenly through the day. By 10:30, 15% of the session has passed but the median stock has done 28% of its volume, so a straight-line pace reads “heavy” on most mornings and “light” late in the day. A pace measured against the same time of day on earlier sessions removes the bias.</p>
+<p><strong>Momentum did not persist.</strong> Across two years of hourly prices, a stock that was up or down 1% or more at the time of a brief finished the day further in the same direction about half the time (48% to 50%, depending on the time of day).</p>
+<p><strong>News did not change that.</strong> The test was fixed before the data was examined: among moves of 1% or more at the 10:30 and 12:30 briefs, does the move continue to the close more often when a fresh headline names the company and is about something other than the price move itself? Across about 270,000 headlines from 2026 and about 11,400 cases, it continued 49.7% of the time with such a headline and 50.8% without.</p>
+</section>
+<section id="what-this-has-to-do-with-planning" class="level2">
+<h2 data-anchor-id="what-this-has-to-do-with-planning">What this has to do with planning</h2>
+<p>The subject is markets, but the work is forecast evaluation, and the same questions apply to a demand forecast.</p>
+<div class="table-wrap prose-table">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">In this project</th>
+<th style="text-align: left;">In demand planning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Calls scored against a coin flip and “the stock just rose”</td>
+<td style="text-align: left;">Forecast value added against a naive forecast</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A scorecard grading at the wrong horizon</td>
+<td style="text-align: left;">Accuracy measured at the wrong lag</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hit rate by time of day, confidence and month</td>
+<td style="text-align: left;">Error and bias by product family, region and planner</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A straight-line volume pace that misreads the morning</td>
+<td style="text-align: left;">Month-to-date sales phased evenly instead of by profile</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A confidence label that predicted nothing</td>
+<td style="text-align: left;">Manual overrides that do not improve the forecast</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A log that is never rewritten, with one record per run</td>
+<td style="text-align: left;">A forecast history kept as it was published</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limits" class="level2">
+<h2 data-anchor-id="limits">Limits</h2>
+<ul>
+<li>The results measure the direction of the stock, not the option. No option prices, spreads or fills are included.</li>
+<li>The calls are scored from the moment the brief ran, not from the entry condition the brief stated.</li>
+<li>Nine months is one stretch of market conditions, and the system’s instructions changed twice within it.</li>
+<li>Prices are hourly bars from a public source. A call is matched to the first hourly close at least 60 minutes later, a median of 77 minutes.</li>
+<li>The figures for what the briefs said come from pattern matching on free text and are approximate.</li>
+</ul>
+<div class="source-note">
+<p>Independent project, 2026. Built in Python with a brokerage market-data API and a large language model API, and run on a schedule on a cloud server. The code is in a private repository; this page reports aggregate results only. Nothing here is investment advice.</p>
+</div>
+<div class="back-link">
+<p><a href="./projects.html">← All projects</a></p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Jason Stopas · Greater Boston, MA · Athens, GR</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

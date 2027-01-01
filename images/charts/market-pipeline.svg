@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="720" height="150" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">How the system runs, from inputs to evaluation</title><desc id="d">Four stages: inputs (quotes, option chains, news, correlations, volume pace); the brief, written by a language model four times each trading day; the record (saved brief and inputs, logged calls, alerts); and offline evaluation of the logged calls.</desc>
+<rect width="720" height="150" fill="#ffffff"/>
+<rect x="0.5" y="16.5" width="158" height="118" rx="8" fill="#f5f7f9" stroke="#c9d2db" stroke-width="1"/>
+<text x="14.0" y="42.0" font-size="13" fill="#153d63" text-anchor="start" font-weight="600">1. Inputs</text>
+<text x="14.0" y="64.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Quotes and option chains</text>
+<text x="14.0" y="80.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">News and macro calendar</text>
+<text x="14.0" y="97.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Rolling correlations</text>
+<text x="14.0" y="113.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Volume pace</text>
+<line x1="164" y1="75.0" x2="180" y2="75.0" stroke="#5b6770" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M176,70.5 L182,75.0 L176,79.5" fill="none" stroke="#5b6770" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="187.5" y="16.5" width="158" height="118" rx="8" fill="#f5f7f9" stroke="#c9d2db" stroke-width="1"/>
+<text x="201.0" y="42.0" font-size="13" fill="#153d63" text-anchor="start" font-weight="600">2. Brief</text>
+<text x="201.0" y="64.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Language model writes</text>
+<text x="201.0" y="80.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">the brief from the inputs</text>
+<text x="201.0" y="97.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Four runs each trading day</text>
+<text x="201.0" y="113.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Stops on bad inputs</text>
+<line x1="351" y1="75.0" x2="367" y2="75.0" stroke="#5b6770" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M363,70.5 L369,75.0 L363,79.5" fill="none" stroke="#5b6770" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374.5" y="16.5" width="158" height="118" rx="8" fill="#f5f7f9" stroke="#c9d2db" stroke-width="1"/>
+<text x="388.0" y="42.0" font-size="13" fill="#153d63" text-anchor="start" font-weight="600">3. Record</text>
+<text x="388.0" y="64.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Brief and its inputs saved</text>
+<text x="388.0" y="80.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Each call logged with time,</text>
+<text x="388.0" y="97.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">price and confidence</text>
+<text x="388.0" y="113.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Email and phone alert</text>
+<line x1="538" y1="75.0" x2="554" y2="75.0" stroke="#5b6770" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M550,70.5 L556,75.0 L550,79.5" fill="none" stroke="#5b6770" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="561.5" y="16.5" width="158" height="118" rx="8" fill="#f5f7f9" stroke="#c9d2db" stroke-width="1"/>
+<text x="575.0" y="42.0" font-size="13" fill="#153d63" text-anchor="start" font-weight="600">4. Evaluation</text>
+<text x="575.0" y="64.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Calls rescored offline</text>
+<text x="575.0" y="80.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">at fixed horizons</text>
+<text x="575.0" y="97.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Compared with a coin flip</text>
+<text x="575.0" y="113.5" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="400">Inputs audited on history</text>
+</svg>

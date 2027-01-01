@@ -3,7 +3,7 @@ title: "Projects"
 ---
 
 ::: {.lead-in}
-Academic projects in supply planning, forecasting, regression, SQL and product design.
+Academic and independent projects in supply planning, forecasting, regression, SQL and product design.
 :::
 
 ## Demand and supply planning
@@ -37,6 +37,20 @@ Should a store stock 40 finished configurations or 5 blank colors and print logo
 Order quantity and expected profit for four suppliers with different costs, yields and lead times, tested across holding rates of 10% to 30%. One supplier leads at every rate, and it is neither the cheapest nor the fastest.
 
 [Read the case study](sourcing-under-uncertainty.qmd)
+:::
+::::
+
+## Independent projects
+
+:::: {.cards .two}
+::: {.card-item .wide}
+### [Does the forecast beat a coin flip?](market-call-evaluation.qmd)
+
+[Forecast evaluation]{.tag} [Naive baseline]{.tag} [Data pipeline]{.tag} [Python]{.tag} [Independent project]{.tag .plain}
+
+A system I built logged 1,287 directional market calls over nine months. Rescored at fixed horizons against a coin flip, they were right 49% to 51% of the time, and the confidence labels predicted nothing. The review also showed the log was not recording what the system said, which led to a redesigned record.
+
+[Read the case study](market-call-evaluation.qmd)
 :::
 ::::
 

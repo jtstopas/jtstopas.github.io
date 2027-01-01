@@ -292,10 +292,143 @@ def retail_trend_chart():
     (OUT / "retail-sales-trends.svg").write_text("\n".join(s), encoding="utf-8")
 
 
+# --------------------------------------------------------------------------
+# Case study 4: evaluating nine months of automated market calls
+# --------------------------------------------------------------------------
+# Share of calls where the stock moved the called way, with 95% intervals from
+# resampling whole trading days. First call per ticker, direction and day.
+HIT_ALL = [  # (label, n, right %, low, high)
+    ("About 1 hour later", 782, 49.1, 45.3, 52.9),
+    ("Same day's close", 842, 50.5, 47.0, 54.2),
+    ("Next day's close", 841, 51.0, 47.4, 54.8),
+]
+HIT_CONFIDENCE = [  # at the next day's close
+    ("Labelled HIGH", 141, 53.2, 45.3, 61.4),
+    ("Labelled MEDIUM", 447, 52.1, 47.2, 57.3),
+    ("Labelled LOW", 253, 47.8, 41.8, 54.3),
+]
+
+
+def market_hit_rate_chart():
+    w, h = 720, 372
+    left, right, top = 172, 150, 44
+    plot_w = w - left - right
+    xmin, xmax = 35, 65
+    sx = lambda v: left + (v - xmin) / (xmax - xmin) * plot_w
+    row_h, head_h, gap = 34, 30, 18
+    groups = [("All calls, by when they are checked", HIT_ALL),
+              ("By the system's own confidence label, at the next day's close", HIT_CONFIDENCE)]
+    bottom_y = top + 2 * head_h + 6 * row_h + gap
+    s = svg_open(w, h, "Share of calls that were right, against a coin flip",
+                 "The share of calls where the stock moved the called way was 49.1% about an hour later, "
+                 "50.5% at the same day's close and 51.0% at the next day's close. Every 95% interval "
+                 "includes 50%. Calls labelled high, medium and low confidence were right 53.2%, 52.1% "
+                 "and 47.8% of the time at the next day's close, with overlapping intervals.")
+    for v in range(xmin, xmax + 1, 5):
+        x = sx(v)
+        s.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{bottom_y}" stroke="{GRID}" stroke-width="1"/>')
+        s.append(text(x, bottom_y + 18, f"{v}%", 11, MUTED, "middle"))
+    s.append(text(left + plot_w / 2, bottom_y + 40, "Share of calls where the stock moved the called way", 11, MUTED, "middle"))
+    x50 = sx(50)
+    s.append(f'<line x1="{x50:.1f}" y1="{top - 8}" x2="{x50:.1f}" y2="{bottom_y}" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="6 4"/>')
+    s.append(text(x50, top - 14, "Coin flip: 50%", 11.5, MUTED, "middle"))
+    y = top
+    for title, rows in groups:
+        s.append(f'<rect x="0" y="{y + 4}" width="{left + plot_w}" height="{head_h - 8}" fill="{SURFACE}"/>')
+        s.append(text(0, y + head_h - 10, title, 12, TEXT, "start", 600))
+        y += head_h
+        for label, n, p, lo, hi in rows:
+            cy = y + row_h / 2
+            s.append(text(left - 14, cy + 4, label, 12, TEXT, "end"))
+            s.append(f'<line x1="{sx(lo):.1f}" y1="{cy:.1f}" x2="{sx(hi):.1f}" y2="{cy:.1f}" stroke="{BLUE}" stroke-width="2" stroke-linecap="round"/>')
+            for xv in (lo, hi):
+                s.append(f'<line x1="{sx(xv):.1f}" y1="{cy - 5:.1f}" x2="{sx(xv):.1f}" y2="{cy + 5:.1f}" stroke="{BLUE}" stroke-width="2" stroke-linecap="round"/>')
+            s.append(f'<circle cx="{sx(p):.1f}" cy="{cy:.1f}" r="5.5" fill="{BLUE}" stroke="{SURFACE}" stroke-width="2"/>')
+            s.append(f'<text x="{left + plot_w + 14}" y="{cy + 4:.1f}" font-size="12" fill="{TEXT}">'
+                     f'<tspan font-weight="600">{p:.1f}%</tspan><tspan fill="{MUTED}">  of {n:,} calls</tspan></text>')
+            y += row_h
+        y += gap
+    s.append("</svg>")
+    (OUT / "market-calls-hit-rate.svg").write_text("\n".join(s), encoding="utf-8")
+
+
+# Median share of a full day's volume already traded at each brief time,
+# 37 tickers over 492 trading days, against the share of the session elapsed.
+PACE = [("10:30", 15.4, 28.0), ("12:30", 46.2, 55.6), ("15:30", 92.3, 86.8)]
+
+
+def volume_pace_chart():
+    w, h = 720, 330
+    left, right, top, bottom = 64, 28, 54, 50
+    plot_w, plot_h = w - left - right, h - top - bottom
+    sy = lambda v: top + plot_h - v / 100 * plot_h
+    s = svg_open(w, h, "Share of the session elapsed against share of the day's volume traded",
+                 "At 10:30, 15.4% of the session has passed but the median stock has traded 28.0% of its "
+                 "day's volume. At 12:30 the figures are 46.2% and 55.6%. At 15:30 they are 92.3% and 86.8%.")
+    lx = left
+    for label, color in [("Share of the session elapsed", BLUE), ("Share of the day's volume traded (median)", ORANGE)]:
+        s.append(f'<rect x="{lx}" y="14" width="10" height="10" rx="2" fill="{color}"/>')
+        s.append(text(lx + 16, 23.5, label, 12, MUTED))
+        lx += 222
+    for v in range(0, 101, 25):
+        y = sy(v)
+        s.append(f'<line x1="{left}" y1="{y:.1f}" x2="{left + plot_w}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>')
+        s.append(text(left - 10, y + 4, f"{v}%", 11, MUTED, "end"))
+    bar_w, pair_gap = 24, 2
+    for i, (label, clock, vol) in enumerate(PACE):
+        cx = left + plot_w * (i + 0.5) / len(PACE)
+        for j, (v, color) in enumerate([(clock, BLUE), (vol, ORANGE)]):
+            x = cx - bar_w - pair_gap / 2 + j * (bar_w + pair_gap)
+            y = sy(v); bh = sy(0) - y; r = 4
+            s.append(f'<path d="M{x:.1f},{sy(0):.1f} v-{bh - r:.1f} a{r},{r} 0 0 1 {r},-{r} h{bar_w - 2 * r} '
+                     f'a{r},{r} 0 0 1 {r},{r} v{bh - r:.1f} z" fill="{color}"/>')
+            s.append(text(x + bar_w / 2 + (-8 if j == 0 else 8), y - 7, f"{v:.0f}%", 12, TEXT, "middle", 600))
+        s.append(text(cx, top + plot_h + 19, label, 12, TEXT, "middle"))
+    s.append(f'<line x1="{left}" y1="{sy(0):.1f}" x2="{left + plot_w}" y2="{sy(0):.1f}" stroke="{MUTED}" stroke-width="1"/>')
+    s.append(text(left + plot_w / 2, h - 8, "Time of the brief (Eastern)", 11, MUTED, "middle"))
+    s.append("</svg>")
+    (OUT / "market-volume-pace.svg").write_text("\n".join(s), encoding="utf-8")
+
+
+PIPELINE = [
+    ("1. Inputs", ["Quotes and option chains", "News and macro calendar", "Rolling correlations", "Volume pace"]),
+    ("2. Brief", ["Language model writes", "the brief from the inputs", "Four runs each trading day", "Stops on bad inputs"]),
+    ("3. Record", ["Brief and its inputs saved", "Each call logged with time,", "price and confidence", "Email and phone alert"]),
+    ("4. Evaluation", ["Calls rescored offline", "at fixed horizons", "Compared with a coin flip", "Inputs audited on history"]),
+]
+NAVY = "#153d63"
+WASH = "#f5f7f9"
+LINE = "#c9d2db"
+
+
+def market_pipeline_diagram():
+    w, h = 720, 150
+    box_w, gap, box_h, top = 159, 28, 118, 16
+    s = svg_open(w, h, "How the system runs, from inputs to evaluation",
+                 "Four stages: inputs (quotes, option chains, news, correlations, volume pace); the brief, "
+                 "written by a language model four times each trading day; the record (saved brief and "
+                 "inputs, logged calls, alerts); and offline evaluation of the logged calls.")
+    for i, (title, lines) in enumerate(PIPELINE):
+        x = i * (box_w + gap)
+        s.append(f'<rect x="{x + 0.5}" y="{top + 0.5}" width="{box_w - 1}" height="{box_h}" rx="8" fill="{WASH}" stroke="{LINE}" stroke-width="1"/>')
+        s.append(text(x + 14, top + 26, title, 13, NAVY, "start", 600))
+        for k, line in enumerate(lines):
+            s.append(text(x + 14, top + 48 + k * 16.5, line, 11.5, TEXT))
+        if i < len(PIPELINE) - 1:
+            ax, ay = x + box_w + 5, top + box_h / 2
+            s.append(f'<line x1="{ax}" y1="{ay}" x2="{ax + gap - 12}" y2="{ay}" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>')
+            s.append(f'<path d="M{ax + gap - 16},{ay - 4.5} L{ax + gap - 10},{ay} L{ax + gap - 16},{ay + 4.5}" fill="none" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    s.append("</svg>")
+    (OUT / "market-pipeline.svg").write_text("\n".join(s), encoding="utf-8")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     pooling_cost_chart()
     pooling_breakeven_chart()
     sourcing_profit_chart()
     retail_trend_chart()
+    market_hit_rate_chart()
+    volume_pace_chart()
+    market_pipeline_diagram()
     print("charts written to", OUT)

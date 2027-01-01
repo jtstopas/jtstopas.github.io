@@ -1,0 +1,144 @@
+---
+title: "Does the forecast beat a coin flip? Nine months of automated market calls"
+---
+
+::: {.case-meta}
+[Forecast evaluation]{.tag} [Naive baseline]{.tag} [Data pipeline]{.tag} [Python]{.tag} [Independent project · 2026]{.tag .plain}
+:::
+
+::: {.result-box}
+[Result]{.result-label}
+A system I built logged 1,287 directional calls on stocks over nine months. Rescored at fixed horizons, the calls were right 49.1% to 51.0% of the time, which cannot be told apart from a coin flip, and its high-confidence calls did no better than its low-confidence ones. The review also found that the log was not recording what the system actually said, so the record was redesigned before any further claim about accuracy.
+:::
+
+## The question
+
+The system writes a market brief four times each trading day. Each brief proposes a few option trade ideas: a stock, a direction (up or down) and a confidence label. Every call is written to a log.
+
+After nine months the log held 1,287 calls. Two questions followed:
+
+1. Do the calls beat a naive baseline?
+2. Is the log measuring the right thing?
+
+## The system
+
+::: {.chart}
+![](images/charts/market-pipeline.svg){fig-alt="Diagram of four stages. Inputs: quotes and option chains, news and macro calendar, rolling correlations, volume pace. Brief: a language model writes the brief from the inputs, four runs each trading day, and the run stops on bad inputs. Record: the brief and its inputs are saved, each call is logged with time, price and confidence, and an email and phone alert are sent. Evaluation: calls are rescored offline at fixed horizons, compared with a coin flip, and the inputs are audited on history."}
+:::
+
+The system runs unattended on a cloud server. On each run it collects quotes, option chains, news and the macro calendar for a fixed watchlist, and computes rolling correlations between the tickers. A language model writes the brief from those inputs. The run then saves the brief with the exact inputs it was written from, logs the calls and sends the brief by email with a short phone alert.
+
+If the data connection is down or a live quote cannot be read, the run stops and sends an alert. It does not write a brief from stale data.
+
+## Method
+
+1. **Freeze the data.** Work on a copy of the log. The analysis never writes to the original, and a checksum confirms the copy is unchanged afterwards.
+2. **Score every call the same way.** Measure the stock's move in the called direction at three fixed points: about one hour after the call, the same day's close and the next trading day's close. A call made before the market opens is measured from the opening price, the first price that could have been traded.
+3. **Count each idea once.** Later briefs often repeat an earlier call from the same day. The headline figures use the first call per stock and direction each day: 845 of the 1,287.
+4. **Compare with naive baselines.** A coin flip is right 50% of the time. The stocks simply rose on about 48% of these occasions.
+5. **Respect the clustering.** Calls made on the same day rise and fall together, so they are not independent. The 95% intervals are found by resampling whole trading days, not single calls.
+6. **Cut by segment.** Time of day, direction, confidence label, month and version of the system.
+
+## Results
+
+::: {.chart}
+![](images/charts/market-calls-hit-rate.svg){fig-alt="Dot and interval chart against a 50% coin-flip line. All calls: 49.1% right about one hour later (782 calls), 50.5% at the same day's close (842 calls), 51.0% at the next day's close (841 calls). By confidence label at the next day's close: high 53.2% (141 calls), medium 52.1% (447 calls), low 47.8% (253 calls). Every interval crosses 50%."}
+:::
+
+::: {.chart-note}
+First call per stock and direction each day, April 1 to December 29, 2026. Lines show 95% intervals from resampling whole trading days.
+:::
+
+::: {.table-wrap}
+| Measure | Result | Coin flip |
+|:--|--:|--:|
+| Right about 1 hour later | 49.1% | 50% |
+| Right at the same day's close | 50.5% | 50% |
+| Right at the next day's close | 51.0% | 50% |
+| Average gain when right, held to the close | +1.87% | |
+| Average loss when wrong, held to the close | −1.84% | |
+| Gain divided by loss | 1.02 | 1.00 |
+:::
+
+## Reading the result
+
+**There is no edge in this log.** All three intervals include 50%. Wins and losses were also the same size, so the calls were not making up in magnitude what they lacked in direction.
+
+**The confidence label carried no information.** High-confidence calls were right 53.2% of the time at the next close and low-confidence calls 47.8%, but the intervals overlap heavily, and at the same day's close the order reverses (49.6% against 52.4%).
+
+**No segment shows an edge.** The calls were cut 21 ways (time of day, direction, confidence, month, version) at three horizons. No cut is above 50% with an interval clear of it. Three have intervals below 50%, the weakest being calls made at 15:30 and checked at the next close: 35.5% right on 62 calls. At a 95% level, about three misses in some 60 cuts is what chance alone would produce.
+
+**More of the same data will not settle it.** Telling a 55% hit rate from 50% needs about 780 independent calls. These calls cluster by day, so the real requirement is higher.
+
+## The measurement was wrong too
+
+The system's own scorecard had been grading each call once, at 15:30 on the day it was made, and counting a win only if the stock had moved 3% the called way. Checking that against the briefs themselves turned up a second problem: the log did not record what the briefs said.
+
+- **The horizon did not match.** The briefs named option contracts that typically expired three to four trading days out. The scorecard graded the same afternoon. Only about one call in ten moved 3% the called way by the close, so the scorecard's win rate said little about whether the direction was right.
+- **Entries were conditional in the brief and unconditional in the log.** Nearly every entry named a price level, such as "below $625 in the first 30 minutes". The log recorded the price at the moment the brief ran, as if the trade had been entered.
+- **A second model call did the logging.** It read a 2,000-character slice of the brief. That section ran longer than 2,000 characters in 28% of briefs, so later calls in a long brief were often missed.
+- **Repeats were not linked.** 34% of logged rows restated an earlier call from the same day, with nothing to tie them to it.
+- **No call left no record.** A brief that deliberately made no call and a run whose logging failed looked the same.
+
+So the result above answers a narrower question than the one that matters: whether the stock moved the called way from the moment the brief ran. The call as the brief stated it, with its entry level, target, stop and horizon, had never been recorded in a form that could be tested.
+
+## The redesign
+
+The record is being rebuilt around a few rules:
+
+1. **The forecast is stated in checkable terms when it is made.** Each call carries its entry condition, target level, invalidation level, horizon date and a probability. Every scored field is a price, a date, a time, a fixed category or a probability.
+2. **The same model response that writes the brief writes the record.** No second step interprets the first.
+3. **Every run leaves one record,** including runs that make no call, so abstaining is visible and a missing record means a failure.
+4. **The log holds claims only.** Outcomes are computed separately, and the log is never rewritten.
+5. **Scoring against a baseline is defined in advance:** whether the call entered, whether the target or the invalidation level came first, and a calibration table comparing stated probabilities with what happened.
+
+As of January 2027 the new record is built and under test, and is not yet live.
+
+## Checking the inputs before trusting them
+
+The next version of the brief ranks each idea on a few yes-or-no inputs. Each input that could be tested on history was tested before being relied on.
+
+::: {.chart}
+![](images/charts/market-volume-pace.svg){fig-alt="Bar chart comparing the share of the trading session elapsed with the share of the day's volume already traded. At 10:30, 15% of the session has elapsed and 28% of volume is done. At 12:30, 46% and 56%. At 15:30, 92% and 87%."}
+:::
+
+::: {.chart-note}
+Median across 37 tickers and 492 trading days, January 2025 to December 2026.
+:::
+
+**Volume pace was biased by time of day.** The system judged whether a stock was trading heavily by comparing volume so far with the average full day's volume, scaled by the share of the session elapsed. Volume is not spread evenly through the day. By 10:30, 15% of the session has passed but the median stock has done 28% of its volume, so a straight-line pace reads "heavy" on most mornings and "light" late in the day. A pace measured against the same time of day on earlier sessions removes the bias.
+
+**Momentum did not persist.** Across two years of hourly prices, a stock that was up or down 1% or more at the time of a brief finished the day further in the same direction about half the time (48% to 50%, depending on the time of day).
+
+**News did not change that.** The test was fixed before the data was examined: among moves of 1% or more at the 10:30 and 12:30 briefs, does the move continue to the close more often when a fresh headline names the company and is about something other than the price move itself? Across about 270,000 headlines from 2026 and about 11,400 cases, it continued 49.7% of the time with such a headline and 50.8% without.
+
+## What this has to do with planning
+
+The subject is markets, but the work is forecast evaluation, and the same questions apply to a demand forecast.
+
+::: {.table-wrap .prose-table}
+| In this project | In demand planning |
+|:--|:--|
+| Calls scored against a coin flip and "the stock just rose" | Forecast value added against a naive forecast |
+| A scorecard grading at the wrong horizon | Accuracy measured at the wrong lag |
+| Hit rate by time of day, confidence and month | Error and bias by product family, region and planner |
+| A straight-line volume pace that misreads the morning | Month-to-date sales phased evenly instead of by profile |
+| A confidence label that predicted nothing | Manual overrides that do not improve the forecast |
+| A log that is never rewritten, with one record per run | A forecast history kept as it was published |
+:::
+
+## Limits
+
+- The results measure the direction of the stock, not the option. No option prices, spreads or fills are included.
+- The calls are scored from the moment the brief ran, not from the entry condition the brief stated.
+- Nine months is one stretch of market conditions, and the system's instructions changed twice within it.
+- Prices are hourly bars from a public source. A call is matched to the first hourly close at least 60 minutes later, a median of 77 minutes.
+- The figures for what the briefs said come from pattern matching on free text and are approximate.
+
+::: {.source-note}
+Independent project, 2026. Built in Python with a brokerage market-data API and a large language model API, and run on a schedule on a cloud server. The code is in a private repository; this page reports aggregate results only. Nothing here is investment advice.
+:::
+
+::: {.back-link}
+[← All projects](projects.qmd)
+:::
