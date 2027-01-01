@@ -7,10 +7,12 @@ Source for <https://jtstopas.github.io>, a portfolio site built with [Quarto](ht
 | Path | What it is |
 | --- | --- |
 | `index.qmd`, `projects.qmd`, `about.qmd` | Page sources. Edit these. |
+| `safety-stock-pooling.qmd`, `sourcing-under-uncertainty.qmd` | Case-study pages, linked from Projects and Home. |
 | `_quarto.yml` | Site title, navigation, footer. |
 | `custom.scss` | Colours, type and layout. |
 | `files/` | Project reports, notebooks and the resume PDF. |
-| `images/` | Photos used on the pages. |
+| `images/` | Photos used on the pages. `images/charts/` holds the case-study charts. |
+| `charts/build_charts.py` | Redraws the case-study charts: `python charts/build_charts.py`. |
 | `*.html`, `site_libs/` | Rendered output. Do not edit by hand. |
 
 ## Updating the site
