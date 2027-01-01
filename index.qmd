@@ -48,7 +48,7 @@ Operator turned analyst. Ran field operations in marine response, agriculture, a
 
 [Inventory planning]{.tag} [Safety stock]{.tag}
 
-Stock 40 finished configurations or 5 blank colours? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.
+Stock 40 finished configurations or 5 blank colors? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.
 
 [Read the case study](safety-stock-pooling.qmd)
 :::

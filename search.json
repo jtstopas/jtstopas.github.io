@@ -4,7 +4,7 @@
     "href": "sourcing-under-uncertainty.html",
     "title": "Choosing a supplier and order quantity under demand uncertainty",
     "section": "",
-    "text": "Supply planning Newsvendor model Sensitivity analysis Excel Academic project · Boston University AD 680, Fall 2025"
+    "text": "Supply planning Newsvendor model Sensitivity analysis Excel Academic project · Boston University, Fall 2025"
   },
   {
     "objectID": "sourcing-under-uncertainty.html#the-question",
@@ -18,7 +18,7 @@
     "href": "sourcing-under-uncertainty.html#inputs",
     "title": "Choosing a supplier and order quantity under demand uncertainty",
     "section": "Inputs",
-    "text": "Inputs\n\n\n\n\n\n\n\n\n\n\n\n\nSupplier\nProduction yield\nNet cost per unit\nLead time\nForecast CV\nStandard deviation\n\n\n\n\nVietnam\n90%\n$13.33\n40 weeks\n0.375\n1,125 units\n\n\nJapan\n100%\n$14.00\n35 weeks\n0.300\n900 units\n\n\nMexico\n90%\n$15.56\n25 weeks\n0.225\n675 units\n\n\nOhio\n95%\n$17.89\n15 weeks\n0.125\n375 units\n\n\n\n\n\nNet cost is already adjusted for yield. Forecast CV is the coefficient of variation of the sales forecast at the time the order must be placed. Every supplier faces the same 3,000-unit forecast, $32 price and $2.40 salvage value."
+    "text": "Inputs\n\n\n\n\n\n\n\n\n\n\n\n\nSupplier\nLocation\nNet unit cost\nLead time\nForecast error when ordering\nProduction yield\n\n\n\n\nA\nOffshore\nLowest\nLongest\nLargest\nSome loss\n\n\nB\nOffshore\nSecond lowest\nLong\nLarge\nNo loss\n\n\nC\nNearshore\nSecond highest\nMedium\nModerate\nSome loss\n\n\nD\nDomestic\nHighest\nShortest\nSmallest\nSome loss\n\n\n\n\n\nAcross the four suppliers, net unit cost runs from about $13 to $18, lead time from 15 to 40 weeks, and the forecast’s coefficient of variation from about 0.13 to 0.38. Net cost is already adjusted for yield. Every supplier faces the same 3,000-unit forecast, $32 price and $2.40 salvage value."
   },
   {
     "objectID": "sourcing-under-uncertainty.html#method",
@@ -32,21 +32,21 @@
     "href": "sourcing-under-uncertainty.html#results",
     "title": "Choosing a supplier and order quantity under demand uncertainty",
     "section": "Results",
-    "text": "Results\n\n\n\n\nExpected profit at the best order quantity for each supplier.\n\n\n\n\n\nHolding rate\nVietnam\nJapan\nMexico\nOhio\n\n\n\n\nOrder quantity (units)\n\n\n\n\n\n\n10%\n3,274\n3,173\n3,051\n2,962\n\n\n20%\n3,174\n3,100\n3,008\n2,945\n\n\n30%\n3,076\n3,028\n2,965\n2,928\n\n\nExpected profit\n\n\n\n\n\n\n10%\n$40,036\n$40,740\n$39,128\n$36,377\n\n\n20%\n$36,731\n$37,784\n$36,861\n$34,853\n\n\n30%\n$33,527\n$34,897\n$34,627\n$33,337"
+    "text": "Results\n\n\n\n\nExpected profit at the best order quantity for each supplier.\n\n\n\n\n\nHolding rate\nSupplier A\nSupplier B\nSupplier C\nSupplier D\n\n\n\n\nOrder quantity (units)\n\n\n\n\n\n\n10%\n3,274\n3,173\n3,051\n2,962\n\n\n20%\n3,174\n3,100\n3,008\n2,945\n\n\n30%\n3,076\n3,028\n2,965\n2,928\n\n\nExpected profit\n\n\n\n\n\n\n10%\n$40,036\n$40,740\n$39,128\n$36,377\n\n\n20%\n$36,731\n$37,784\n$36,861\n$34,853\n\n\n30%\n$33,527\n$34,897\n$34,627\n$33,337"
   },
   {
     "objectID": "sourcing-under-uncertainty.html#reading-the-result",
     "href": "sourcing-under-uncertainty.html#reading-the-result",
     "title": "Choosing a supplier and order quantity under demand uncertainty",
     "section": "Reading the result",
-    "text": "Reading the result\nJapan leads across the whole range. It pairs full yield and the second-lowest cost with a forecast that is moderately accurate by the time the order goes in.\nThe lowest unit cost does not win. Vietnam is cheapest per unit, but its 40-week lead time brings the widest forecast error and the most holding cost. It starts in second place and drops to third once the holding rate reaches 20%.\nThe most accurate forecast does not win either. Ohio has the shortest lead time and the tightest forecast, but at $17.89 a unit it gives up too much margin and is last at every rate. Its critical ratio is below 0.5 throughout, so its best order is below the 3,000-unit forecast.\nThe holding rate hits long lead times hardest. Japan’s lead over Mexico narrows from $1,612 at a 10% holding rate to $270 at 30%, and its lead over Ohio from $4,363 to $1,560."
+    "text": "Reading the result\nSupplier B leads across the whole range. It pairs full yield and the second-lowest cost with a forecast that is moderately accurate by the time the order goes in.\nThe lowest unit cost does not win. Supplier A is cheapest per unit, but its lead time, the longest of the four, brings the widest forecast error and the most holding cost. It starts in second place and drops to third once the holding rate reaches 20%.\nThe most accurate forecast does not win either. Supplier D has the shortest lead time and the tightest forecast, but its unit cost is the highest. It gives up too much margin and is last at every rate. Its critical ratio is below 0.5 throughout, so its best order is below the 3,000-unit forecast.\nThe holding rate hits long lead times hardest. Supplier B’s lead over Supplier C narrows from $1,612 at a 10% holding rate to $270 at 30%, and its lead over Supplier D from $4,363 to $1,560."
   },
   {
     "objectID": "sourcing-under-uncertainty.html#recommendation",
     "href": "sourcing-under-uncertainty.html#recommendation",
     "title": "Choosing a supplier and order quantity under demand uncertainty",
     "section": "Recommendation",
-    "text": "Recommendation\nSource from Japan and order between about 3,030 and 3,170 units, depending on where the holding rate settles: 3,173 at 10%, 3,028 at 30%. If the holding rate turns out to be at the top of the range, Mexico is close enough to be a reasonable fallback.\n\nAcademic project for AD 680 at Boston University, Fall 2025. The analysis was built in Excel; the chart is redrawn from the workbook results for this page.\n\n\n← All projects"
+    "text": "Recommendation\nSource from Supplier B and order between about 3,030 and 3,170 units, depending on where the holding rate settles: 3,173 at 10%, 3,028 at 30%. If the holding rate turns out to be at the top of the range, Supplier C is close enough to be a reasonable fallback.\n\nAcademic project, Boston University, Fall 2025. The analysis was built in Excel; the chart is redrawn from the workbook results for this page.\n\n\n← All projects"
   },
   {
     "objectID": "projects.html",
@@ -60,7 +60,7 @@
     "href": "projects.html#demand-and-supply-planning",
     "title": "Projects",
     "section": "Demand and supply planning",
-    "text": "Demand and supply planning\n\n\nSafety stock and risk pooling\nInventory planning Safety stock Excel Academic project\nShould a store stock 40 finished configurations or 5 blank colours and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model Excel Academic project\nOrder quantity and expected profit for four suppliers with different costs, yields and lead times, tested across holding rates of 10% to 30%. One supplier leads at every rate, and it is neither the cheapest nor the fastest.\nRead the case study"
+    "text": "Demand and supply planning\n\n\nSafety stock and risk pooling\nInventory planning Safety stock Excel Academic project\nShould a store stock 40 finished configurations or 5 blank colors and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model Excel Academic project\nOrder quantity and expected profit for four suppliers with different costs, yields and lead times, tested across holding rates of 10% to 30%. One supplier leads at every rate, and it is neither the cheapest nor the fastest.\nRead the case study"
   },
   {
     "objectID": "projects.html#forecasting-and-regression",
@@ -112,13 +112,6 @@
     "text": "Tools and methods\nExcel (modeling, Power Query, Solver, pivot tables) · SQL · Python (pandas, scikit-learn) via AI-assisted development · Forecasting · Regression · Scenario modeling"
   },
   {
-    "objectID": "about.html#languages",
-    "href": "about.html#languages",
-    "title": "About",
-    "section": "Languages",
-    "text": "Languages\nEnglish (native) · Greek (basic, A2)"
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Jason Theodore Stopas",
@@ -130,55 +123,55 @@
     "href": "index.html#selected-work",
     "title": "Jason Theodore Stopas",
     "section": "Selected work",
-    "text": "Selected work\n\n\nSafety stock and risk pooling\nInventory planning Safety stock\nStock 40 finished configurations or 5 blank colours? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model\nOrder quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.\nRead the case study\n\n\nWeekly retail sales projection\nForecasting Trend models\nThree trend models fitted to weekly boxed-food sales, re-fitted with outlier weeks removed, and a recommendation on which one to plan against.\nRead the report (PDF)\n\n\n\nAll projects →"
+    "text": "Selected work\n\n\nSafety stock and risk pooling\nInventory planning Safety stock\nStock 40 finished configurations or 5 blank colors? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model\nOrder quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.\nRead the case study\n\n\nWeekly retail sales projection\nForecasting Trend models\nThree trend models fitted to weekly boxed-food sales, re-fitted with outlier weeks removed, and a recommendation on which one to plan against.\nRead the report (PDF)\n\n\n\nAll projects →"
   },
   {
     "objectID": "safety-stock-pooling.html",
     "href": "safety-stock-pooling.html",
-    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colours?",
+    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colors?",
     "section": "",
-    "text": "Inventory planning Safety stock Risk pooling Excel Academic project · Boston University AD 680, Fall 2025"
+    "text": "Inventory planning Safety stock Risk pooling Excel Academic project · Boston University, Fall 2025"
   },
   {
     "objectID": "safety-stock-pooling.html#the-question",
     "href": "safety-stock-pooling.html#the-question",
-    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colours?",
+    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colors?",
     "section": "The question",
-    "text": "The question\nAn online store plans to sell one product in five colours, each printed with one of eight university logos. That makes 40 configurations. The supplier is offshore with a 12-week lead time, and orders are placed once a week.\nThere are two ways to hold the inventory:\n\nFinished goods. Stock all 40 configurations with the logo printed by the supplier. Every order ships immediately.\nPostponement. Stock the five colours blank and print the logo in-house after the customer orders. The supplier’s price does not drop, and printing costs $0.55 a unit.\n\nWhich option costs less per year at a 99% fill rate?"
+    "text": "The question\nAn online store plans to sell one product in five colors, each printed with one of eight university logos. That makes 40 configurations. The supplier is offshore with a 12-week lead time, and orders are placed once a week.\nThere are two ways to hold the inventory:\n\nFinished goods. Stock all 40 configurations with the logo printed by the supplier. Every order ships immediately.\nPostponement. Stock the five colors blank and print the logo in-house after the customer orders. The supplier’s price does not drop, and printing costs $0.55 a unit.\n\nWhich option costs less per year at a 99% fill rate?"
   },
   {
     "objectID": "safety-stock-pooling.html#inputs",
     "href": "safety-stock-pooling.html#inputs",
-    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colours?",
+    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colors?",
     "section": "Inputs",
-    "text": "Inputs\n\n\n\n\n\n\n\nInput\nValue\n\n\n\n\nReview period\n1 week\n\n\nSupplier lead time\n12 weeks\n\n\nProtection interval (review + lead time)\n13 weeks\n\n\nTarget fill rate\n99%\n\n\nAnnual holding rate\n15% of unit cost\n\n\nUnit cost\n$17 to $20, by colour\n\n\nIn-house printing cost\n$0.55 a unit\n\n\nForecast demand\n419 units a week across all 40 configurations\n\n\nForecast variability\nCoefficient of variation about 0.40 for each configuration"
+    "text": "Inputs\n\n\n\n\n\n\n\nInput\nValue\n\n\n\n\nReview period\n1 week\n\n\nSupplier lead time\n12 weeks\n\n\nProtection interval (review + lead time)\n13 weeks\n\n\nTarget fill rate\n99%\n\n\nAnnual holding rate\n15% of unit cost\n\n\nUnit cost\n$17 to $20, by color\n\n\nIn-house printing cost\n$0.55 a unit\n\n\nForecast demand\n419 units a week across all 40 configurations\n\n\nForecast variability\nCoefficient of variation about 0.40 for each configuration"
   },
   {
     "objectID": "safety-stock-pooling.html#method",
     "href": "safety-stock-pooling.html#method",
-    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colours?",
+    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colors?",
     "section": "Method",
-    "text": "Method\nFor each stocked item:\n\nDemand over the protection interval. Mean demand is 13 × the weekly mean. Weekly demand is assumed perfectly correlated from week to week, so the standard deviation also scales by 13 rather than by √13.\nSafety factor. Compute (1 − fill rate) ÷ coefficient of variation and look up the matching safety factor k in a unit normal loss table.\nSafety stock = k × standard deviation over the interval.\nAnnual holding cost = safety stock × unit cost × 15%.\n\nFor the pooled option, each colour’s demand is the sum of its eight logo demands. Demand is independent across customers, so the standard deviations combine as the square root of the sum of squares. That is where the saving comes from: the coefficient of variation falls from about 0.40 for a single configuration to about 0.15 for a colour, and the safety factor falls from about 1.57 to about 1.12.\nPrinting cost for the pooled option is annual forecast demand, 21,778 units, × $0.55."
+    "text": "Method\nFor each stocked item:\n\nDemand over the protection interval. Mean demand is 13 × the weekly mean. Weekly demand is assumed perfectly correlated from week to week, so the standard deviation also scales by 13 rather than by √13.\nSafety factor. Compute (1 − fill rate) ÷ coefficient of variation and look up the matching safety factor k in a unit normal loss table.\nSafety stock = k × standard deviation over the interval.\nAnnual holding cost = safety stock × unit cost × 15%.\n\nFor the pooled option, each color’s demand is the sum of its eight logo demands. Demand is independent across customers, so the standard deviations combine as the square root of the sum of squares. That is where the saving comes from: the coefficient of variation falls from about 0.40 for a single configuration to about 0.15 for a color, and the safety factor falls from about 1.57 to about 1.12.\nPrinting cost for the pooled option is annual forecast demand, 21,778 units, × $0.55."
   },
   {
     "objectID": "safety-stock-pooling.html#results",
     "href": "safety-stock-pooling.html#results",
-    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colours?",
+    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colors?",
     "section": "Results",
-    "text": "Results\n\n\n\n\nAnnual cost of each option. Only safety-stock holding and printing are compared.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nColour\nUnit cost\nSafety stock, 40 configurations\nSafety stock, 5 colours\nHolding cost, 40 configurations\nHolding cost, 5 colours\nPrinting cost\n\n\n\n\nRed\n$20\n720\n193\n$2,161\n$579\n$2,500\n\n\nBlue\n$18\n685\n181\n$1,850\n$488\n$2,408\n\n\nWhite\n$17\n660\n177\n$1,682\n$452\n$2,282\n\n\nGreen\n$18\n759\n199\n$2,050\n$537\n$2,625\n\n\nGray\n$19\n617\n170\n$1,760\n$486\n$2,162\n\n\nTotal\n\n3,442\n920\n$9,504\n$2,541\n$11,978\n\n\n\n\n\nSafety stock in units; costs per year. Rows are rounded, so a column can differ from its total by a unit."
+    "text": "Results\n\n\n\n\nAnnual cost of each option. Only safety-stock holding and printing are compared.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nColor\nUnit cost\nSafety stock, 40 configurations\nSafety stock, 5 colors\nHolding cost, 40 configurations\nHolding cost, 5 colors\nPrinting cost\n\n\n\n\nRed\n$20\n720\n193\n$2,161\n$579\n$2,500\n\n\nBlue\n$18\n685\n181\n$1,850\n$488\n$2,408\n\n\nWhite\n$17\n660\n177\n$1,682\n$452\n$2,282\n\n\nGreen\n$18\n759\n199\n$2,050\n$537\n$2,625\n\n\nGray\n$19\n617\n170\n$1,760\n$486\n$2,162\n\n\nTotal\n\n3,442\n920\n$9,504\n$2,541\n$11,978\n\n\n\n\n\nSafety stock in units; costs per year. Rows are rounded, so a column can differ from its total by a unit."
   },
   {
     "objectID": "safety-stock-pooling.html#reading-the-result",
     "href": "safety-stock-pooling.html#reading-the-result",
-    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colours?",
+    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colors?",
     "section": "Reading the result",
-    "text": "Reading the result\nPooling does what it should. Five pooled items need 920 units of safety stock where 40 separate items need 3,442, and the holding cost drops by $6,963 a year.\nThe printing bill is larger than that saving. At $0.55 a unit on 21,778 units a year, printing adds $11,978, which leaves the pooled option $5,014 a year behind.\nThe decision turns on one number. The holding cost of the 40-configuration option does not depend on printing, so the two options cost the same where the printing bill equals the holding saving: at about $0.32 a unit.\n\n\n\n\nTotal annual cost of the 5-colour option as printing cost changes, against the fixed cost of holding all 40 configurations.\n\nThe printing premium is paid on every unit sold, so it grows in step with volume."
+    "text": "Reading the result\nPooling does what it should. Five pooled items need 920 units of safety stock where 40 separate items need 3,442, and the holding cost drops by $6,963 a year.\nThe printing bill is larger than that saving. At $0.55 a unit on 21,778 units a year, printing adds $11,978, which leaves the pooled option $5,014 a year behind.\nThe decision turns on one number. The holding cost of the 40-configuration option does not depend on printing, so the two options cost the same where the printing bill equals the holding saving: at about $0.32 a unit.\n\n\n\n\nTotal annual cost of the 5-color option as printing cost changes, against the fixed cost of holding all 40 configurations.\n\nThe printing premium is paid on every unit sold, so it grows in step with volume."
   },
   {
     "objectID": "safety-stock-pooling.html#recommendation",
     "href": "safety-stock-pooling.html#recommendation",
-    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colours?",
+    "title": "Safety stock and risk pooling: stock 40 configurations or 5 colors?",
     "section": "Recommendation",
-    "text": "Recommendation\nAt the quoted printing cost, hold finished goods in all 40 configurations. Postponement becomes the cheaper option only if in-house printing can be brought below about $0.32 a unit. It does have value the cost comparison leaves out: control over the logos, and 5 items to manage instead of 40.\n\nAcademic project for AD 680 at Boston University, Fall 2025. The analysis was built in Excel; the charts are redrawn from the workbook results for this page.\n\n\n← All projects"
+    "text": "Recommendation\nAt the quoted printing cost, hold finished goods in all 40 configurations. Postponement becomes the cheaper option only if in-house printing can be brought below about $0.32 a unit. It does have value the cost comparison leaves out: control over the logos, and 5 items to manage instead of 40.\n\nAcademic project, Boston University, Fall 2025. The analysis was built in Excel; the charts are redrawn from the workbook results for this page.\n\n\n← All projects"
   }
 ]

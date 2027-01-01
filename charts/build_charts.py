@@ -49,7 +49,7 @@ def hbar(x, y, w, h, fill, round_end):
 # Case study 1: safety stock pooling
 # --------------------------------------------------------------------------
 HOLD_UNPOOLED = 9504.07     # safety-stock holding, 40 configurations
-HOLD_POOLED = 2540.88       # safety-stock holding, 5 colours
+HOLD_POOLED = 2540.88       # safety-stock holding, 5 colors
 PRINTING = 11977.68         # in-house logo printing at $0.55 a unit
 ANNUAL_UNITS = 21777.6      # forecast annual demand, all configurations
 PRINT_COST = 0.55
@@ -64,16 +64,16 @@ def pooling_cost_chart():
     bar_h, gap = 24, 2
     rows = [
         ("Hold all 40 configurations", [(HOLD_UNPOOLED, BLUE)]),
-        ("Hold 5 colours, print logos in-house", [(HOLD_POOLED, BLUE), (PRINTING, ORANGE)]),
+        ("Hold 5 colors, print logos in-house", [(HOLD_POOLED, BLUE), (PRINTING, ORANGE)]),
     ]
     s = svg_open(w, h, "Annual cost of each inventory option",
                  "Holding all 40 configurations costs $9,504 a year in safety-stock holding. "
-                 "Holding 5 colours and printing logos in-house costs $2,541 in holding plus "
+                 "Holding 5 colors and printing logos in-house costs $2,541 in holding plus "
                  "$11,978 in printing, $14,519 in total.")
     # legend
     lx = left
-    for label, colour in [("Safety-stock holding cost", BLUE), ("In-house printing cost", ORANGE)]:
-        s.append(f'<rect x="{lx}" y="14" width="10" height="10" rx="2" fill="{colour}"/>')
+    for label, color in [("Safety-stock holding cost", BLUE), ("In-house printing cost", ORANGE)]:
+        s.append(f'<rect x="{lx}" y="14" width="10" height="10" rx="2" fill="{color}"/>')
         s.append(text(lx + 16, 23.5, label, 12, MUTED))
         lx += 206
     # grid and axis
@@ -89,10 +89,10 @@ def pooling_cost_chart():
         s.append(text(left - 12, y + bar_h / 2 + 4, label, 12.5, TEXT, "end"))
         x = sx(0)
         total = sum(v for v, _ in segs)
-        for j, (v, colour) in enumerate(segs):
+        for j, (v, color) in enumerate(segs):
             last = j == len(segs) - 1
             seg_w = v / xmax * plot_w - (0 if last else gap)
-            s.append(hbar(x, y, seg_w, bar_h, colour, last))
+            s.append(hbar(x, y, seg_w, bar_h, color, last))
             if seg_w > 58:      # inside label only where it fits with padding
                 s.append(text(x + 9, y + bar_h / 2 + 4, money(v), 11.5, "#ffffff", "start", 600))
             x += seg_w + (0 if last else gap)
@@ -113,7 +113,7 @@ def pooling_breakeven_chart():
     pooled = lambda p: HOLD_POOLED + ANNUAL_UNITS * p
     breakeven = (HOLD_UNPOOLED - HOLD_POOLED) / ANNUAL_UNITS
     s = svg_open(w, h, "Pooled-option cost against printing cost per unit",
-                 f"Total annual cost of the 5-colour option rises with printing cost per unit. "
+                 f"Total annual cost of the 5-color option rises with printing cost per unit. "
                  f"It equals the $9,504 cost of holding all 40 configurations at about "
                  f"${breakeven:.2f} a unit. At the quoted $0.55 it is $14,519.")
     for v in range(0, ymax + 1, 5000):
@@ -132,7 +132,7 @@ def pooling_breakeven_chart():
     # pooled-option line
     s.append(f'<line x1="{sx(0):.1f}" y1="{sy(pooled(0)):.1f}" x2="{sx(xmax):.1f}" y2="{sy(pooled(xmax)):.1f}" '
              f'stroke="{AQUA}" stroke-width="2" stroke-linecap="round"/>')
-    s.append(text(sx(0.645), sy(pooled(0.645)) - 28, "Hold 5 colours,", 11.5, TEXT, "end"))
+    s.append(text(sx(0.645), sy(pooled(0.645)) - 28, "Hold 5 colors,", 11.5, TEXT, "end"))
     s.append(text(sx(0.645), sy(pooled(0.645)) - 13, "print in-house", 11.5, TEXT, "end"))
     # the two points that matter
     for p, label, dx, dy, anchor in [
@@ -151,12 +151,12 @@ def pooling_breakeven_chart():
 # --------------------------------------------------------------------------
 RATES = [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
 PROFIT = {   # expected profit by annual holding rate
-    "Vietnam": [40036, 39367, 38702, 38041, 37384, 36731, 36082, 35437, 34796, 34160, 33527],
-    "Japan":   [40740, 40143, 39550, 38958, 38370, 37784, 37201, 36621, 36044, 35469, 34897],
-    "Mexico":  [39128, 38672, 38217, 37764, 37312, 36861, 36412, 35964, 35517, 35071, 34627],
-    "Ohio":    [36377, 36071, 35766, 35461, 35157, 34853, 34549, 34245, 33942, 33639, 33337],
+    "Supplier A": [40036, 39367, 38702, 38041, 37384, 36731, 36082, 35437, 34796, 34160, 33527],
+    "Supplier B": [40740, 40143, 39550, 38958, 38370, 37784, 37201, 36621, 36044, 35469, 34897],
+    "Supplier C": [39128, 38672, 38217, 37764, 37312, 36861, 36412, 35964, 35517, 35071, 34627],
+    "Supplier D": [36377, 36071, 35766, 35461, 35157, 34853, 34549, 34245, 33942, 33639, 33337],
 }
-COLOURS = {"Vietnam": BLUE, "Japan": ORANGE, "Mexico": AQUA, "Ohio": YELLOW}
+COLORS = {"Supplier A": BLUE, "Supplier B": ORANGE, "Supplier C": AQUA, "Supplier D": YELLOW}
 
 
 def sourcing_profit_chart():
@@ -168,15 +168,15 @@ def sourcing_profit_chart():
     sy = lambda v: top + plot_h - (v - ymin) / (ymax - ymin) * plot_h
     s = svg_open(w, h, "Expected profit by supplier across holding rates",
                  "Expected profit falls for all four suppliers as the annual holding rate rises from "
-                 "10% to 30%. Japan is highest at every rate. Vietnam is second up to 18% and Mexico "
-                 "is second from 20%. Ohio is lowest throughout.")
+                 "10% to 30%. Supplier B is highest at every rate. Supplier A is second up to 18% and Supplier C "
+                 "is second from 20%. Supplier D is lowest throughout.")
     # legend
     lx = left
-    for name, colour in COLOURS.items():
-        s.append(f'<line x1="{lx}" y1="20" x2="{lx + 16}" y2="20" stroke="{colour}" stroke-width="2" stroke-linecap="round"/>')
-        s.append(f'<circle cx="{lx + 8}" cy="20" r="3.5" fill="{colour}"/>')
+    for name, color in COLORS.items():
+        s.append(f'<line x1="{lx}" y1="20" x2="{lx + 16}" y2="20" stroke="{color}" stroke-width="2" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{lx + 8}" cy="20" r="3.5" fill="{color}"/>')
         s.append(text(lx + 22, 24, name, 12, MUTED))
-        lx += 96
+        lx += 116
     for v in range(ymin, ymax + 1, 2000):
         y = sy(v)
         s.append(f'<line x1="{left}" y1="{y:.1f}" x2="{left + plot_w}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>')
@@ -188,7 +188,7 @@ def sourcing_profit_chart():
     # lines
     for name, vals in PROFIT.items():
         pts = " ".join(f"{sx(r):.1f},{sy(v):.1f}" for r, v in zip(RATES, vals))
-        s.append(f'<polyline points="{pts}" fill="none" stroke="{COLOURS[name]}" stroke-width="2" '
+        s.append(f'<polyline points="{pts}" fill="none" stroke="{COLORS[name]}" stroke-width="2" '
                  f'stroke-linejoin="round" stroke-linecap="round"/>')
     # end markers, with labels spread apart and joined by leader lines where the ends converge
     ends = sorted(((sy(v[-1]), n) for n, v in PROFIT.items()))
@@ -200,7 +200,7 @@ def sourcing_profit_chart():
     xe = sx(30)
     for (y, n), ly in zip(ends, label_y):
         s.append(f'<line x1="{xe + 7:.1f}" y1="{y:.1f}" x2="{xe + 20:.1f}" y2="{ly:.1f}" stroke="{MUTED}" stroke-width="1"/>')
-        s.append(f'<circle cx="{xe:.1f}" cy="{y:.1f}" r="5" fill="{COLOURS[n]}" stroke="{SURFACE}" stroke-width="2"/>')
+        s.append(f'<circle cx="{xe:.1f}" cy="{y:.1f}" r="5" fill="{COLORS[n]}" stroke="{SURFACE}" stroke-width="2"/>')
         s.append(text(xe + 24, ly + 4, n, 12, TEXT, "start", 600))
     s.append("</svg>")
     (OUT / "sourcing-expected-profit.svg").write_text("\n".join(s), encoding="utf-8")

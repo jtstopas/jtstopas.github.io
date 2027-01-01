@@ -14,7 +14,7 @@ Academic projects in supply planning, forecasting, regression, SQL and product d
 
 [Inventory planning]{.tag} [Safety stock]{.tag} [Excel]{.tag} [Academic project]{.tag .plain}
 
-Should a store stock 40 finished configurations or 5 blank colours and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.
+Should a store stock 40 finished configurations or 5 blank colors and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.
 
 [Read the case study](safety-stock-pooling.qmd)
 :::

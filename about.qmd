@@ -10,7 +10,7 @@ I apply forecasting, regression, and scenario modeling to planning problems usin
 
 Dual U.S.–EU citizen, eligible to work in both without sponsorship.
 
-[Resume (PDF)](files/Stopas_Resume_2026.pdf){.btn .btn-primary}
+[Resume (PDF)](files/Stopas_Resume.pdf){.btn .btn-primary}
 [LinkedIn](https://www.linkedin.com/in/jason-stopas555/){.btn .btn-outline-primary}
 [Email](mailto:jtstopas@gmail.com){.btn .btn-outline-primary}
 :::
@@ -70,7 +70,3 @@ Led crews of 3–4 on waterfront construction projects, managing logistics and e
 ## Tools and methods
 
 Excel (modeling, Power Query, Solver, pivot tables) · SQL · Python (pandas, scikit-learn) via AI-assisted development · Forecasting · Regression · Scenario modeling
-
-## Languages
-
-English (native) · Greek (basic, A2)

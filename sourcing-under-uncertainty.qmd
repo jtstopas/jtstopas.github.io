@@ -3,12 +3,12 @@ title: "Choosing a supplier and order quantity under demand uncertainty"
 ---
 
 ::: {.case-meta}
-[Supply planning]{.tag} [Newsvendor model]{.tag} [Sensitivity analysis]{.tag} [Excel]{.tag} [Academic project · Boston University AD 680, Fall 2025]{.tag .plain}
+[Supply planning]{.tag} [Newsvendor model]{.tag} [Sensitivity analysis]{.tag} [Excel]{.tag} [Academic project · Boston University, Fall 2025]{.tag .plain}
 :::
 
 ::: {.result-box}
 [Result]{.result-label}
-Of four suppliers, Japan gives the highest expected profit at every holding rate from 10% to 30%: $40,740 at 10% and $34,897 at 30%. The cheapest supplier is not the best one, and the supplier with the shortest lead time and most accurate forecast comes last.
+Of four suppliers, Supplier B gives the highest expected profit at every holding rate from 10% to 30%: $40,740 at 10% and $34,897 at 30%. The cheapest supplier is not the best one, and the supplier with the shortest lead time and most accurate forecast comes last.
 :::
 
 ## The question
@@ -22,16 +22,16 @@ How many units should be ordered from each supplier, and which supplier gives th
 ## Inputs
 
 ::: {.table-wrap}
-| Supplier | Production yield | Net cost per unit | Lead time | Forecast CV | Standard deviation |
-|:--|--:|--:|--:|--:|--:|
-| Vietnam | 90% | $13.33 | 40 weeks | 0.375 | 1,125 units |
-| Japan | 100% | $14.00 | 35 weeks | 0.300 | 900 units |
-| Mexico | 90% | $15.56 | 25 weeks | 0.225 | 675 units |
-| Ohio | 95% | $17.89 | 15 weeks | 0.125 | 375 units |
+| Supplier | Location | Net unit cost | Lead time | Forecast error when ordering | Production yield |
+|:--|:--|:--|:--|:--|:--|
+| A | Offshore | Lowest | Longest | Largest | Some loss |
+| B | Offshore | Second lowest | Long | Large | No loss |
+| C | Nearshore | Second highest | Medium | Moderate | Some loss |
+| D | Domestic | Highest | Shortest | Smallest | Some loss |
 :::
 
 ::: {.chart-note}
-Net cost is already adjusted for yield. Forecast CV is the coefficient of variation of the sales forecast at the time the order must be placed. Every supplier faces the same 3,000-unit forecast, $32 price and $2.40 salvage value.
+Across the four suppliers, net unit cost runs from about $13 to $18, lead time from 15 to 40 weeks, and the forecast's coefficient of variation from about 0.13 to 0.38. Net cost is already adjusted for yield. Every supplier faces the same 3,000-unit forecast, $32 price and $2.40 salvage value.
 :::
 
 ## Method
@@ -49,7 +49,7 @@ The model is repeated for holding rates from 10% to 30% in two-point steps: 11 r
 ## Results
 
 ::: {.chart}
-![](images/charts/sourcing-expected-profit.svg){fig-alt="Line chart of expected profit against annual holding rate for four suppliers. All four fall as the rate rises. Japan is highest at every rate, from $40,740 at 10% to $34,897 at 30%. Vietnam is second up to 18% and Mexico is second from 20%. Ohio is lowest throughout."}
+![](images/charts/sourcing-expected-profit.svg){fig-alt="Line chart of expected profit against annual holding rate for four suppliers. All four fall as the rate rises. Supplier B is highest at every rate, from $40,740 at 10% to $34,897 at 30%. Supplier A is second up to 18% and Supplier C is second from 20%. Supplier D is lowest throughout."}
 :::
 
 ::: {.chart-note}
@@ -57,7 +57,7 @@ Expected profit at the best order quantity for each supplier.
 :::
 
 ::: {.table-wrap}
-| Holding rate | Vietnam | Japan | Mexico | Ohio |
+| Holding rate | Supplier A | Supplier B | Supplier C | Supplier D |
 |:--|--:|--:|--:|--:|
 | **Order quantity (units)** | | | | |
 | 10% | 3,274 | 3,173 | 3,051 | 2,962 |
@@ -71,20 +71,20 @@ Expected profit at the best order quantity for each supplier.
 
 ## Reading the result
 
-**Japan leads across the whole range.** It pairs full yield and the second-lowest cost with a forecast that is moderately accurate by the time the order goes in.
+**Supplier B leads across the whole range.** It pairs full yield and the second-lowest cost with a forecast that is moderately accurate by the time the order goes in.
 
-**The lowest unit cost does not win.** Vietnam is cheapest per unit, but its 40-week lead time brings the widest forecast error and the most holding cost. It starts in second place and drops to third once the holding rate reaches 20%.
+**The lowest unit cost does not win.** Supplier A is cheapest per unit, but its lead time, the longest of the four, brings the widest forecast error and the most holding cost. It starts in second place and drops to third once the holding rate reaches 20%.
 
-**The most accurate forecast does not win either.** Ohio has the shortest lead time and the tightest forecast, but at $17.89 a unit it gives up too much margin and is last at every rate. Its critical ratio is below 0.5 throughout, so its best order is below the 3,000-unit forecast.
+**The most accurate forecast does not win either.** Supplier D has the shortest lead time and the tightest forecast, but its unit cost is the highest. It gives up too much margin and is last at every rate. Its critical ratio is below 0.5 throughout, so its best order is below the 3,000-unit forecast.
 
-**The holding rate hits long lead times hardest.** Japan's lead over Mexico narrows from $1,612 at a 10% holding rate to $270 at 30%, and its lead over Ohio from $4,363 to $1,560.
+**The holding rate hits long lead times hardest.** Supplier B's lead over Supplier C narrows from $1,612 at a 10% holding rate to $270 at 30%, and its lead over Supplier D from $4,363 to $1,560.
 
 ## Recommendation
 
-Source from Japan and order between about 3,030 and 3,170 units, depending on where the holding rate settles: 3,173 at 10%, 3,028 at 30%. If the holding rate turns out to be at the top of the range, Mexico is close enough to be a reasonable fallback.
+Source from Supplier B and order between about 3,030 and 3,170 units, depending on where the holding rate settles: 3,173 at 10%, 3,028 at 30%. If the holding rate turns out to be at the top of the range, Supplier C is close enough to be a reasonable fallback.
 
 ::: {.source-note}
-Academic project for AD 680 at Boston University, Fall 2025. The analysis was built in Excel; the chart is redrawn from the workbook results for this page.
+Academic project, Boston University, Fall 2025. The analysis was built in Excel; the chart is redrawn from the workbook results for this page.
 :::
 
 ::: {.back-link}
