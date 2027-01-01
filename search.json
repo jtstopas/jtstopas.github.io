@@ -53,7 +53,7 @@
     "href": "retail-sales-projection.html",
     "title": "Weekly retail sales projection: which trend to plan against?",
     "section": "",
-    "text": "Forecasting Trend models Outlier review Excel Academic project · UMass Lowell, Spring 2023"
+    "text": "Forecasting Trend models Outlier review Excel Academic project · UMass Lowell"
   },
   {
     "objectID": "retail-sales-projection.html#the-question",
@@ -95,7 +95,7 @@
     "href": "retail-sales-projection.html#limits",
     "title": "Weekly retail sales projection: which trend to plan against?",
     "section": "Limits",
-    "text": "Limits\n\nOne year of data and one category. Seasonal swings are mixed into the trend.\nThe nine weeks were removed by eye, not by a statistical rule.\nR² was the only measure of fit. The models were not tested on weeks held back from the fit.\n\n\nAcademic project, University of Massachusetts Lowell, Spring 2023. The analysis was built in Excel; the chart is redrawn from the data for this page. The original write-up is available as a full report (PDF).\n\n\n← All projects"
+    "text": "Limits\n\nOne year of data and one category. Seasonal swings are mixed into the trend.\nThe nine weeks were removed by eye, not by a statistical rule.\nR² was the only measure of fit. The models were not tested on weeks held back from the fit.\n\n\nAcademic project, University of Massachusetts Lowell. The analysis was built in Excel; the chart is redrawn from the data for this page. The original write-up is available as a full report (PDF).\n\n\n← All projects"
   },
   {
     "objectID": "index.html",

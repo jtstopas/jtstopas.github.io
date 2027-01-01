@@ -3,7 +3,7 @@ title: "Weekly retail sales projection: which trend to plan against?"
 ---
 
 ::: {.case-meta}
-[Forecasting]{.tag} [Trend models]{.tag} [Outlier review]{.tag} [Excel]{.tag} [Academic project · UMass Lowell, Spring 2023]{.tag .plain}
+[Forecasting]{.tag} [Trend models]{.tag} [Outlier review]{.tag} [Excel]{.tag} [Academic project · UMass Lowell]{.tag .plain}
 :::
 
 ::: {.result-box}
@@ -73,7 +73,7 @@ Then keep checking. Compare actual sales with the plan on a regular schedule and
 - R² was the only measure of fit. The models were not tested on weeks held back from the fit.
 
 ::: {.source-note}
-Academic project, University of Massachusetts Lowell, Spring 2023. The analysis was built in Excel; the chart is redrawn from the data for this page. The original write-up is available as a [full report (PDF)](files/retail-sales-projection.pdf).
+Academic project, University of Massachusetts Lowell. The analysis was built in Excel; the chart is redrawn from the data for this page. The original write-up is available as a [full report (PDF)](files/retail-sales-projection.pdf).
 :::
 
 ::: {.back-link}
