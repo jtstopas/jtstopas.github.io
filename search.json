@@ -49,32 +49,67 @@
     "text": "Recommendation\nSource from Supplier B and order between about 3,030 and 3,170 units, depending on where the holding rate settles: 3,173 at 10%, 3,028 at 30%. If the holding rate turns out to be at the top of the range, Supplier C is close enough to be a reasonable fallback.\n\nAcademic project, Boston University, Fall 2025. The analysis was built in Excel; the chart is redrawn from the workbook results for this page.\n\n\n← All projects"
   },
   {
-    "objectID": "projects.html",
-    "href": "projects.html",
-    "title": "Projects",
+    "objectID": "retail-sales-projection.html",
+    "href": "retail-sales-projection.html",
+    "title": "Weekly retail sales projection: which trend to plan against?",
     "section": "",
-    "text": "Academic projects in supply planning, forecasting, regression, SQL and product design."
+    "text": "Forecasting Trend models Outlier review Excel Academic project · UMass Lowell, Spring 2023"
   },
   {
-    "objectID": "projects.html#demand-and-supply-planning",
-    "href": "projects.html#demand-and-supply-planning",
-    "title": "Projects",
-    "section": "Demand and supply planning",
-    "text": "Demand and supply planning\n\n\nSafety stock and risk pooling\nInventory planning Safety stock Excel Academic project\nShould a store stock 40 finished configurations or 5 blank colors and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model Excel Academic project\nOrder quantity and expected profit for four suppliers with different costs, yields and lead times, tested across holding rates of 10% to 30%. One supplier leads at every rate, and it is neither the cheapest nor the fastest.\nRead the case study"
+    "objectID": "retail-sales-projection.html#the-question",
+    "href": "retail-sales-projection.html#the-question",
+    "title": "Weekly retail sales projection: which trend to plan against?",
+    "section": "The question",
+    "text": "The question\nA store has 52 weeks of sales for its boxed-food category, weeks 26 to 77. Over that year weekly sales climbed from about $2,200 to about $4,300, with plenty of week-to-week noise.\nWhat should the store expect in weeks 79, 81 and 83, and which trend should it plan against?"
   },
   {
-    "objectID": "projects.html#forecasting-and-regression",
-    "href": "projects.html#forecasting-and-regression",
-    "title": "Projects",
-    "section": "Forecasting and regression",
-    "text": "Forecasting and regression\n\n\nWeekly retail sales projection\nForecasting Trend models Academic project\nFitted linear, logarithmic and exponential trend models to 51 weeks of boxed-food sales, then re-fitted all three after removing nine outlier weeks and projected sales for weeks 79 to 83. The exponential model fits best on paper; the write-up recommends planning on the linear trend instead, given the short history, and checking actuals against it regularly.\nRead the report (PDF, 8 pages)\n\n\nTime-series analysis and advertising-mix regression\nRegression Time series Python Academic project\nTwo parts. The first works through a year of Boeing daily prices: 20- and 75-day moving averages, rolling volatility and quarterly resampling. The second regresses sales on web, bus-stop and newspaper advertising spend; adding a web × bus-stop interaction term lifts R² from 0.903 to 0.914.\nOpen the notebook (pandas, statsmodels)\n\n\nIncome regression on credit-card holder data\nRegression Model validation Python Academic project\nSimple and multiple linear regression on 1,319 credit-card holder records with a 60/40 train/test split. Checks multicollinearity (share vs. expenditure, r = 0.83) and reduces the model to age, dependents and major cards. The final R² is 0.18, and the write-up explains why the data cannot predict income well and what is missing.\nOpen the notebook (pandas, scikit-learn, statsmodels)"
+    "objectID": "retail-sales-projection.html#method",
+    "href": "retail-sales-projection.html#method",
+    "title": "Weekly retail sales projection: which trend to plan against?",
+    "section": "Method",
+    "text": "Method\n\nFit three trendlines to all 52 weeks in Excel: linear, exponential and logarithmic.\nRead what each one implies. The first derivative of each trend gives its growth rate. Linear means constant growth, exponential means growth that speeds up, logarithmic means growth that slows down.\nProject each model to weeks 79, 81 and 83.\nTest the outliers. Remove the nine most visible high and low weeks, refit all three models on the remaining 43 weeks and compare.\nChoose a planning trend on fit, on what each model assumes about the future, and on how much data stands behind it."
   },
   {
-    "objectID": "projects.html#sql-data-preparation-and-design",
-    "href": "projects.html#sql-data-preparation-and-design",
-    "title": "Projects",
-    "section": "SQL, data preparation and design",
-    "text": "SQL, data preparation and design\n\n\nJob-postings salary benchmarking in SQL\nSQL Data cleaning Python Academic project\nCleaned a job-postings dataset of 72,476 rows and 131 columns down to 69,200 rows and 87 columns, loaded it into SQLite, and queried average salary ranges for finance, marketing and transportation industries. Missing-data profile charted with Plotly.\nOpen the notebook (polars, SQLite, Plotly)\n\n\nCountertop dishwasher: product design report\nCAD Bill of materials Academic project\nDesign report for a self-contained countertop dishwasher: concept, operation, assembly and materials, with CAD drawings of all 15 components, two sub-assemblies and their bills of materials.\nRead the report (PDF, 33 pages)"
+    "objectID": "retail-sales-projection.html#results",
+    "href": "retail-sales-projection.html#results",
+    "title": "Weekly retail sales projection: which trend to plan against?",
+    "section": "Results",
+    "text": "Results\n\n\n\n\nTrendlines fitted to all 52 weeks. The circled weeks are the nine left out of the second fit.\n\n\n\n\n\nModel\nGrowth\nR²\nWeek 79\nWeek 81\nWeek 83\n\n\n\n\nAll 52 weeks\n\n\n\n\n\n\n\nExponential\nSpeeds up\n0.758\n$4,751\n$4,914\n$5,081\n\n\nLinear\nConstant, $51 a week\n0.749\n$4,538\n$4,640\n$4,742\n\n\nLogarithmic\nSlows down\n0.704\n$4,265\n$4,324\n$4,383\n\n\n43 weeks, nine removed\n\n\n\n\n\n\n\nExponential\nSpeeds up\n0.874\n$4,792\n$4,967\n$5,149\n\n\nLinear\nConstant, $53 a week\n0.867\n$4,513\n$4,619\n$4,726\n\n\nLogarithmic\nSlows down\n0.813\n$4,230\n$4,293\n$4,354"
+  },
+  {
+    "objectID": "retail-sales-projection.html#reading-the-result",
+    "href": "retail-sales-projection.html#reading-the-result",
+    "title": "Weekly retail sales projection: which trend to plan against?",
+    "section": "Reading the result",
+    "text": "Reading the result\nFit does not settle it. The exponential trend fits best, but only by 0.01 in R² over the linear trend. That gap is too small to choose on.\nThe models disagree where it matters. Inside the data the three lines are hard to tell apart. Six weeks past it, at week 83, they span $4,383 to $5,081, about $700 a week. The choice of model is a choice about the future, not about the past.\nThe outliers are not driving the forecast. Removing the nine high and low weeks lifts every R² by about 0.11, as removing extremes always will. The ranking of the models does not change, and no week-83 projection moves by more than 1.5%.\nOne year is thin evidence. An R² near 0.75 on 52 weeks is not enough to trust accelerating growth far into the future. A single year also cannot separate trend from seasonality."
+  },
+  {
+    "objectID": "retail-sales-projection.html#recommendation",
+    "href": "retail-sales-projection.html#recommendation",
+    "title": "Weekly retail sales projection: which trend to plan against?",
+    "section": "Recommendation",
+    "text": "Recommendation\nPlan against the linear trend: about $51 more each week, $4,742 by week 83. It is the neutral case, it is nearly as good a fit as the best model, and it is the easiest to explain to the people who have to act on it.\nTreat the exponential trend as the upside case and the logarithmic trend as the long-run expectation, since growth in a staple category eventually levels off. In short: aim for exponential, be satisfied with linear, and expect logarithmic in time.\nThen keep checking. Compare actual sales with the plan on a regular schedule and adjust. Two things are most likely to bend the trend: seasonality, which one year of data cannot show, and changes in the population the store serves."
+  },
+  {
+    "objectID": "retail-sales-projection.html#limits",
+    "href": "retail-sales-projection.html#limits",
+    "title": "Weekly retail sales projection: which trend to plan against?",
+    "section": "Limits",
+    "text": "Limits\n\nOne year of data and one category. Seasonal swings are mixed into the trend.\nThe nine weeks were removed by eye, not by a statistical rule.\nR² was the only measure of fit. The models were not tested on weeks held back from the fit.\n\n\nAcademic project, University of Massachusetts Lowell, Spring 2023. The analysis was built in Excel; the chart is redrawn from the data for this page. The original write-up is available as a full report (PDF).\n\n\n← All projects"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jason Theodore Stopas",
+    "section": "",
+    "text": "Business Operations | Forecasting | Demand & Supply Planning Analyst\n\nOperator turned analyst. Ran field operations in marine response, agriculture, and construction before completing an MS in Applied Business Analytics (Boston University); CPIM in progress, exam Spring 2027. Applies forecasting, regression, and scenario modeling to planning problems using Excel, SQL, and Python with AI-assisted development.\n\nView projects About me"
+  },
+  {
+    "objectID": "index.html#selected-work",
+    "href": "index.html#selected-work",
+    "title": "Jason Theodore Stopas",
+    "section": "Selected work",
+    "text": "Selected work\n\n\nWeekly retail sales projection\nForecasting Trend models\nThree trend models fit a year of weekly sales almost equally well, then diverge. Which one to plan against, and why it is not the best-fitting one.\nRead the case study\n\n\nSafety stock and risk pooling\nInventory planning Safety stock\nStock 40 finished configurations or 5 blank colors? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model\nOrder quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.\nRead the case study\n\n\n\nAll projects →"
   },
   {
     "objectID": "about.html",
@@ -112,18 +147,32 @@
     "text": "Tools and methods\nExcel (modeling, Power Query, Solver, pivot tables) · SQL · Python (pandas, scikit-learn) via AI-assisted development · Forecasting · Regression · Scenario modeling"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Jason Theodore Stopas",
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
     "section": "",
-    "text": "Business Operations | Forecasting | Demand & Supply Planning Analyst\n\nOperator turned analyst. Ran field operations in marine response, agriculture, and construction before completing an MS in Applied Business Analytics (Boston University); CPIM in progress, exam Spring 2027. Applies forecasting, regression, and scenario modeling to planning problems using Excel, SQL, and Python with AI-assisted development.\n\nView projects About me"
+    "text": "Academic projects in supply planning, forecasting, regression, SQL and product design."
   },
   {
-    "objectID": "index.html#selected-work",
-    "href": "index.html#selected-work",
-    "title": "Jason Theodore Stopas",
-    "section": "Selected work",
-    "text": "Selected work\n\n\nSafety stock and risk pooling\nInventory planning Safety stock\nStock 40 finished configurations or 5 blank colors? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model\nOrder quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.\nRead the case study\n\n\nWeekly retail sales projection\nForecasting Trend models\nThree trend models fitted to weekly boxed-food sales, re-fitted with outlier weeks removed, and a recommendation on which one to plan against.\nRead the report (PDF)\n\n\n\nAll projects →"
+    "objectID": "projects.html#demand-and-supply-planning",
+    "href": "projects.html#demand-and-supply-planning",
+    "title": "Projects",
+    "section": "Demand and supply planning",
+    "text": "Demand and supply planning\n\n\nWeekly retail sales projection\nForecasting Trend models Excel Academic project\nWhich trend should a store plan against? Linear, exponential and logarithmic models fit a year of weekly sales almost equally well, yet six weeks ahead their projections are about $700 a week apart. The recommendation is the linear trend, not the best-fitting one.\nRead the case study · Full report (PDF, 8 pages)\n\n\nSafety stock and risk pooling\nInventory planning Safety stock Excel Academic project\nShould a store stock 40 finished configurations or 5 blank colors and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.\nRead the case study\n\n\nSupplier choice under demand uncertainty\nSupply planning Newsvendor model Excel Academic project\nOrder quantity and expected profit for four suppliers with different costs, yields and lead times, tested across holding rates of 10% to 30%. One supplier leads at every rate, and it is neither the cheapest nor the fastest.\nRead the case study"
+  },
+  {
+    "objectID": "projects.html#forecasting-and-regression",
+    "href": "projects.html#forecasting-and-regression",
+    "title": "Projects",
+    "section": "Forecasting and regression",
+    "text": "Forecasting and regression\n\n\nTime-series analysis and advertising-mix regression\nRegression Time series Python Academic project\nTwo parts. The first works through a year of Boeing daily prices: 20- and 75-day moving averages, rolling volatility and quarterly resampling. The second regresses sales on web, bus-stop and newspaper advertising spend; adding a web × bus-stop interaction term lifts R² from 0.903 to 0.914.\nOpen the notebook (pandas, statsmodels)\n\n\nIncome regression on credit-card holder data\nRegression Model validation Python Academic project\nSimple and multiple linear regression on 1,319 credit-card holder records with a 60/40 train/test split. Checks multicollinearity (share vs. expenditure, r = 0.83) and reduces the model to age, dependents and major cards. The final R² is 0.18, and the write-up explains why the data cannot predict income well and what is missing.\nOpen the notebook (pandas, scikit-learn, statsmodels)"
+  },
+  {
+    "objectID": "projects.html#sql-data-preparation-and-design",
+    "href": "projects.html#sql-data-preparation-and-design",
+    "title": "Projects",
+    "section": "SQL, data preparation and design",
+    "text": "SQL, data preparation and design\n\n\nJob-postings salary benchmarking in SQL\nSQL Data cleaning Python Academic project\nCleaned a job-postings dataset of 72,476 rows and 131 columns down to 69,200 rows and 87 columns, loaded it into SQLite, and queried average salary ranges for finance, marketing and transportation industries. Missing-data profile charted with Plotly.\nOpen the notebook (polars, SQLite, Plotly)\n\n\nCountertop dishwasher: product design report\nCAD Bill of materials Academic project\nDesign report for a self-contained countertop dishwasher: concept, operation, assembly and materials, with CAD drawings of all 15 components, two sub-assemblies and their bills of materials.\nRead the report (PDF, 33 pages)"
   },
   {
     "objectID": "safety-stock-pooling.html",

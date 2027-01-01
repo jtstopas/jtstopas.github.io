@@ -1,0 +1,81 @@
+---
+title: "Weekly retail sales projection: which trend to plan against?"
+---
+
+::: {.case-meta}
+[Forecasting]{.tag} [Trend models]{.tag} [Outlier review]{.tag} [Excel]{.tag} [Academic project · UMass Lowell, Spring 2023]{.tag .plain}
+:::
+
+::: {.result-box}
+[Result]{.result-label}
+Three trend models fit a year of weekly sales almost equally well (R² 0.70 to 0.76), yet six weeks past the data their projections are about $700 a week apart. The best-fitting model is not the one to plan against: the recommendation is the linear trend, about $51 more each week, with the exponential trend as the upside case.
+:::
+
+## The question
+
+A store has 52 weeks of sales for its boxed-food category, weeks 26 to 77. Over that year weekly sales climbed from about $2,200 to about $4,300, with plenty of week-to-week noise.
+
+What should the store expect in weeks 79, 81 and 83, and which trend should it plan against?
+
+## Method
+
+1. **Fit three trendlines** to all 52 weeks in Excel: linear, exponential and logarithmic.
+2. **Read what each one implies.** The first derivative of each trend gives its growth rate. Linear means constant growth, exponential means growth that speeds up, logarithmic means growth that slows down.
+3. **Project** each model to weeks 79, 81 and 83.
+4. **Test the outliers.** Remove the nine most visible high and low weeks, refit all three models on the remaining 43 weeks and compare.
+5. **Choose a planning trend** on fit, on what each model assumes about the future, and on how much data stands behind it.
+
+## Results
+
+::: {.chart}
+![](images/charts/retail-sales-trends.svg){fig-alt="Line chart of weekly sales for weeks 26 to 77 with three fitted trendlines extended to week 83. Sales rise from about $2,200 to about $4,300. At week 83 the exponential trend projects $5,081, the linear trend $4,742 and the logarithmic trend $4,383. Nine high and low weeks are circled."}
+:::
+
+::: {.chart-note}
+Trendlines fitted to all 52 weeks. The circled weeks are the nine left out of the second fit.
+:::
+
+::: {.table-wrap}
+| Model | Growth | R² | Week 79 | Week 81 | Week 83 |
+|:--|:--|--:|--:|--:|--:|
+| **All 52 weeks** | | | | | |
+| Exponential | Speeds up | 0.758 | $4,751 | $4,914 | $5,081 |
+| Linear | Constant, $51 a week | 0.749 | $4,538 | $4,640 | $4,742 |
+| Logarithmic | Slows down | 0.704 | $4,265 | $4,324 | $4,383 |
+| **43 weeks, nine removed** | | | | | |
+| Exponential | Speeds up | 0.874 | $4,792 | $4,967 | $5,149 |
+| Linear | Constant, $53 a week | 0.867 | $4,513 | $4,619 | $4,726 |
+| Logarithmic | Slows down | 0.813 | $4,230 | $4,293 | $4,354 |
+:::
+
+## Reading the result
+
+**Fit does not settle it.** The exponential trend fits best, but only by 0.01 in R² over the linear trend. That gap is too small to choose on.
+
+**The models disagree where it matters.** Inside the data the three lines are hard to tell apart. Six weeks past it, at week 83, they span $4,383 to $5,081, about $700 a week. The choice of model is a choice about the future, not about the past.
+
+**The outliers are not driving the forecast.** Removing the nine high and low weeks lifts every R² by about 0.11, as removing extremes always will. The ranking of the models does not change, and no week-83 projection moves by more than 1.5%.
+
+**One year is thin evidence.** An R² near 0.75 on 52 weeks is not enough to trust accelerating growth far into the future. A single year also cannot separate trend from seasonality.
+
+## Recommendation
+
+Plan against the linear trend: about $51 more each week, $4,742 by week 83. It is the neutral case, it is nearly as good a fit as the best model, and it is the easiest to explain to the people who have to act on it.
+
+Treat the exponential trend as the upside case and the logarithmic trend as the long-run expectation, since growth in a staple category eventually levels off. In short: aim for exponential, be satisfied with linear, and expect logarithmic in time.
+
+Then keep checking. Compare actual sales with the plan on a regular schedule and adjust. Two things are most likely to bend the trend: seasonality, which one year of data cannot show, and changes in the population the store serves.
+
+## Limits
+
+- One year of data and one category. Seasonal swings are mixed into the trend.
+- The nine weeks were removed by eye, not by a statistical rule.
+- R² was the only measure of fit. The models were not tested on weeks held back from the fit.
+
+::: {.source-note}
+Academic project, University of Massachusetts Lowell, Spring 2023. The analysis was built in Excel; the chart is redrawn from the data for this page. The original write-up is available as a [full report (PDF)](files/retail-sales-projection.pdf).
+:::
+
+::: {.back-link}
+[← All projects](projects.qmd)
+:::

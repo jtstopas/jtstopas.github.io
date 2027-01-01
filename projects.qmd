@@ -9,6 +9,16 @@ Academic projects in supply planning, forecasting, regression, SQL and product d
 ## Demand and supply planning
 
 :::: {.cards .two}
+::: {.card-item .wide}
+### [Weekly retail sales projection](retail-sales-projection.qmd)
+
+[Forecasting]{.tag} [Trend models]{.tag} [Excel]{.tag} [Academic project]{.tag .plain}
+
+Which trend should a store plan against? Linear, exponential and logarithmic models fit a year of weekly sales almost equally well, yet six weeks ahead their projections are about $700 a week apart. The recommendation is the linear trend, not the best-fitting one.
+
+[Read the case study](retail-sales-projection.qmd) · [Full report (PDF, 8 pages)](files/retail-sales-projection.pdf)
+:::
+
 ::: {.card-item}
 ### [Safety stock and risk pooling](safety-stock-pooling.qmd)
 
@@ -33,16 +43,6 @@ Order quantity and expected profit for four suppliers with different costs, yiel
 ## Forecasting and regression
 
 :::: {.cards .two}
-::: {.card-item .wide}
-### [Weekly retail sales projection](files/retail-sales-projection.pdf)
-
-[Forecasting]{.tag} [Trend models]{.tag} [Academic project]{.tag .plain}
-
-Fitted linear, logarithmic and exponential trend models to 51 weeks of boxed-food sales, then re-fitted all three after removing nine outlier weeks and projected sales for weeks 79 to 83. The exponential model fits best on paper; the write-up recommends planning on the linear trend instead, given the short history, and checking actuals against it regularly.
-
-[Read the report (PDF, 8 pages)](files/retail-sales-projection.pdf)
-:::
-
 ::: {.card-item}
 ### [Time-series analysis and advertising-mix regression](files/advertising-mix-regression.html)
 

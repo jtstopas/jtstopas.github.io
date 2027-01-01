@@ -44,6 +44,16 @@ Operator turned analyst. Ran field operations in marine response, agriculture, a
 
 :::: {.cards}
 ::: {.card-item}
+### [Weekly retail sales projection](retail-sales-projection.qmd)
+
+[Forecasting]{.tag} [Trend models]{.tag}
+
+Three trend models fit a year of weekly sales almost equally well, then diverge. Which one to plan against, and why it is not the best-fitting one.
+
+[Read the case study](retail-sales-projection.qmd)
+:::
+
+::: {.card-item}
 ### [Safety stock and risk pooling](safety-stock-pooling.qmd)
 
 [Inventory planning]{.tag} [Safety stock]{.tag}
@@ -61,16 +71,6 @@ Stock 40 finished configurations or 5 blank colors? Pooling cuts safety stock by
 Order quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.
 
 [Read the case study](sourcing-under-uncertainty.qmd)
-:::
-
-::: {.card-item}
-### [Weekly retail sales projection](files/retail-sales-projection.pdf)
-
-[Forecasting]{.tag} [Trend models]{.tag}
-
-Three trend models fitted to weekly boxed-food sales, re-fitted with outlier weeks removed, and a recommendation on which one to plan against.
-
-[Read the report (PDF)](files/retail-sales-projection.pdf)
 :::
 ::::
 

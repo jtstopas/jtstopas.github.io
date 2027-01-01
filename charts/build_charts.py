@@ -3,6 +3,7 @@
 The figures below are the results from the two Excel workbooks behind the case
 studies. Run `python charts/build_charts.py` from the repo root to redraw.
 """
+import math
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "charts"
@@ -206,9 +207,95 @@ def sourcing_profit_chart():
     (OUT / "sourcing-expected-profit.svg").write_text("\n".join(s), encoding="utf-8")
 
 
+# --------------------------------------------------------------------------
+# Case study 3: weekly retail sales projection
+# --------------------------------------------------------------------------
+SALES = [  # weekly sales in dollars, weeks 26 to 77
+    2400, 2000, 1800, 1750, 1700, 2500, 3100, 2400, 2350, 3100, 3150, 2300, 2600,
+    2025, 2225, 2200, 1975, 2025, 2025, 2400, 2200, 2600, 1975, 2700, 2800, 3600,
+    3200, 3025, 3000, 3400, 3400, 4050, 4500, 3850, 3500, 3475, 4000, 3900, 3250,
+    3600, 4500, 3600, 4100, 4300, 4600, 3950, 4300, 4300, 4225, 3975, 4600, 4300,
+]
+FIRST_WEEK, LAST_WEEK, HORIZON = 26, 77, 83
+REMOVED_WEEKS = [32, 35, 36, 48, 51, 58, 64, 66, 70]   # left out of the second fit
+GRAY = "#8a949c"
+# Trendlines fitted to all 52 weeks, with the coefficients as Excel displays them
+MODELS = [
+    ("Linear", BLUE, lambda x: 51.163 * x + 495.86),
+    ("Exponential", ORANGE, lambda x: 1260.1 * math.exp(0.0168 * x)),
+    ("Logarithmic", AQUA, lambda x: 2391.7 * math.log(x) - 6185.8),
+]
+
+
+def retail_trend_chart():
+    w, h = 720, 440
+    left, right, top, bottom = 58, 152, 64, 52
+    plot_w, plot_h = w - left - right, h - top - bottom
+    ymin, ymax = 1000, 5500
+    sx = lambda wk: left + (wk - FIRST_WEEK) / (HORIZON - FIRST_WEEK) * plot_w
+    sy = lambda v: top + plot_h - (v - ymin) / (ymax - ymin) * plot_h
+    ends = {name: f(HORIZON) for name, _, f in MODELS}
+    s = svg_open(w, h, "Weekly sales with three fitted trends projected to week 83",
+                 "Weekly sales rise from about $2,200 to about $4,300 between weeks 26 and 77. "
+                 "Three trendlines fitted to those weeks are extended to week 83: exponential reaches "
+                 f"{money(ends['Exponential'])}, linear {money(ends['Linear'])} and logarithmic "
+                 f"{money(ends['Logarithmic'])}. Nine high and low weeks are marked; they were left out of a second fit.")
+    # legend
+    lx, ly = left, 22
+    s.append(f'<line x1="{lx}" y1="{ly}" x2="{lx + 16}" y2="{ly}" stroke="{GRAY}" stroke-width="1.5"/>')
+    s.append(f'<circle cx="{lx + 8}" cy="{ly}" r="2.5" fill="{GRAY}"/>')
+    s.append(text(lx + 22, ly + 4, "Weekly sales", 12, MUTED))
+    lx += 112
+    s.append(f'<circle cx="{lx + 6}" cy="{ly}" r="5" fill="none" stroke="{TEXT}" stroke-width="1.25"/>')
+    s.append(text(lx + 17, ly + 4, "Left out of second fit", 12, MUTED))
+    lx += 152
+    for name, color, _ in MODELS:
+        s.append(f'<line x1="{lx}" y1="{ly}" x2="{lx + 16}" y2="{ly}" stroke="{color}" stroke-width="2" stroke-linecap="round"/>')
+        s.append(text(lx + 22, ly + 4, name, 12, MUTED))
+        lx += 42 + 6.4 * len(name)
+    # grid and axes
+    for v in range(ymin, ymax + 1, 1000):
+        y = sy(v)
+        s.append(f'<line x1="{left}" y1="{y:.1f}" x2="{left + plot_w}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>')
+        s.append(text(left - 10, y + 4, f"${v // 1000}K", 11, MUTED, "end"))
+    for wk in range(30, HORIZON + 1, 10):
+        s.append(text(sx(wk), top + plot_h + 18, str(wk), 11, MUTED, "middle"))
+    s.append(text(left + plot_w / 2, h - 10, "Week", 11, MUTED, "middle"))
+    s.append(text(left - 44, top - 14, "Weekly sales", 11, MUTED, "start"))
+    # where the data ends and the projection begins
+    xr = sx(LAST_WEEK)
+    s.append(f'<line x1="{xr:.1f}" y1="{top}" x2="{xr:.1f}" y2="{top + plot_h}" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="6 4"/>')
+    s.append(text(xr - 8, top + plot_h - 10, "Data ends at week 77", 11.5, MUTED, "end"))
+    # actual sales
+    pts = [(sx(FIRST_WEEK + i), sy(v)) for i, v in enumerate(SALES)]
+    s.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{GRAY}" '
+             f'stroke-width="1.5" stroke-linejoin="round"/>')
+    for x, y in pts:
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{GRAY}"/>')
+    for wk in REMOVED_WEEKS:
+        x, y = pts[wk - FIRST_WEEK]
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="none" stroke="{TEXT}" stroke-width="1.25"/>')
+    # fitted trends, extended to the horizon
+    for name, color, f in MODELS:
+        curve = " ".join(f"{sx(FIRST_WEEK + i / 2):.1f},{sy(f(FIRST_WEEK + i / 2)):.1f}"
+                         for i in range((HORIZON - FIRST_WEEK) * 2 + 1))
+        s.append(f'<polyline points="{curve}" fill="none" stroke="{color}" stroke-width="2" '
+                 f'stroke-linejoin="round" stroke-linecap="round"/>')
+    xe = sx(HORIZON)
+    for name, color, f in MODELS:
+        y = sy(f(HORIZON))
+        s.append(f'<circle cx="{xe:.1f}" cy="{y:.1f}" r="5" fill="{color}" stroke="{SURFACE}" stroke-width="2"/>')
+        s.append(f'<text x="{xe + 12:.1f}" y="{y + 4:.1f}" font-size="12" fill="{TEXT}">'
+                 f'<tspan font-weight="600">{name}</tspan> {money(f(HORIZON))}</text>')
+    s.append(text(xe + 12, sy(ends["Exponential"]) - 18, "Week 83 projection", 11, MUTED))
+    s.append("</svg>")
+    (OUT / "retail-sales-trends.svg").write_text("\n".join(s), encoding="utf-8")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     pooling_cost_chart()
     pooling_breakeven_chart()
     sourcing_profit_chart()
+    retail_trend_chart()
     print("charts written to", OUT)
