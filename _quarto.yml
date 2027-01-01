@@ -1,9 +1,13 @@
 project:
   type: website
   output-dir: "."
+  render:
+    - "*.qmd"
 
 website:
   title: "Jason Stopas"
+  description: "Jason Stopas: operator turned analyst. Forecasting, demand and supply planning, business operations."
+  search: false
   navbar:
     left:
       - href: index.qmd
@@ -12,13 +16,22 @@ website:
         text: Projects
       - href: about.qmd
         text: About
+    right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/jason-stopas555/
+        aria-label: LinkedIn
+      - icon: github
+        href: https://github.com/jtstopas
+        aria-label: GitHub
+  page-footer:
+    center: "Jason Stopas · Greater Boston, MA · Athens, GR"
 
 format:
   html:
-    theme: cosmo         
-    css: styles.css      
-    toc: true
-
-
-
-
+    theme: [default, custom.scss]
+    toc: false
+    anchor-sections: false
+    link-external-newwindow: true
+    include-in-header:
+      text: |
+        <link rel="icon" type="image/svg+xml" href="favicon.svg">

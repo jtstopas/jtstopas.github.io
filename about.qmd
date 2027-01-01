@@ -2,9 +2,75 @@
 title: "About"
 ---
 
-Proficient across multiple categories including Quantitative Analysis, Project Management, Technical Drawing [CAD/CAM], and Sales. Deep expertise of Building and Fabrication Trades acquired from decades of hands-on industrial experience. Skilled Captain with a demonstrated history working in the Maritime Industry.
+:::: {.about-top}
+::: {.about-text}
+Operator turned analyst. I ran field operations in marine response, agriculture, and construction before completing an MS in Applied Business Analytics at Boston University. I am working toward the APICS CPIM, with the exam in Spring 2027.
 
-![](images/PXL_20211024_161346113.jpg){height=100}
+I apply forecasting, regression, and scenario modeling to planning problems using Excel, SQL, and Python with AI-assisted development.
 
-You can view or download my CV here:  
-[View My CV](working_files/Stopas_Resume_2026.pdf){target="_blank"}
+Dual U.S.–EU citizen, eligible to work in both without sponsorship.
+
+[Resume (PDF)](files/Stopas_Resume_2026.pdf){.btn .btn-primary}
+[LinkedIn](https://www.linkedin.com/in/jason-stopas555/){.btn .btn-outline-primary}
+[Email](mailto:jtstopas@gmail.com){.btn .btn-outline-primary}
+:::
+
+::: {.about-photo}
+![](images/on-the-water.jpg){fig-alt="Jason Stopas at the helm of a response boat with a vessel in tow"}
+:::
+::::
+
+## Experience
+
+::: {.role-block}
+### Captain, Vessel Operations & Emergency Response
+
+[TowBoatUS Boston · Greater Boston, MA · 2019 – 2026 (seasonal)]{.where}
+
+More than 1,000 on-water assistance responses as sole captain over seven seasons. On-scene risk and resource decisions in active emergencies, working daily with the Beverly and Salem harbormasters and coordinating with other North Shore harbormasters and the Coast Guard. Seasons worked concurrently with BS and MS studies.
+:::
+
+::: {.role-block}
+### Production Manager, Grove Operations
+
+[Argo Groves LLC · LaBelle, FL · 2014 – 2020]{.where}
+
+Ran production for a 120+ acre, 10,000-tree citrus grove yielding over 1M lbs. annually, sold under juice contracts priced on fruit sugar content. Planned and purchased irrigation, spray, and fertilizer programs, tracked input and labor costs against seasonal budgets in Excel, and produced pre-contract crop estimates from sample-tree fruit counts. Designed and led the recovery plan after Hurricane Irma destroyed a critical crop.
+:::
+
+::: {.role-block}
+### Owner, Builder & Designer
+
+[Design Build Preserve LLC · Seacoast, NH · 2007 – 2014]{.where}
+
+Founded and ran a residential design-build business, handling estimating, procurement, scheduling, and client communication across concurrent projects.
+:::
+
+::: {.role-block}
+### Foreman, Carpenter
+
+[Pickering Marine Inc. · Seacoast, NH & Southern ME · 2001 – 2007]{.where}
+
+Led crews of 3–4 on waterfront construction projects, managing logistics and equipment movement.
+:::
+
+## Education
+
+- **MS, Applied Business Analytics**, Boston University, 2026. GPA 3.71 / 4.00. Coursework: Global Supply Chain, Forecasting, Data Mining, SQL, Optimization, Decision Analytics, Regression, Marketing Analytics.
+- **BS, Business Administration (Finance)**, University of Massachusetts Lowell, 2024. Magna Cum Laude. Certificate of Undergraduate Achievement in Computer Assisted Manufacturing, GPA 4.00.
+- **AS, Civil Technology (Surveying & Mapping)**, University of New Hampshire, 2005. Graduated with Honors.
+
+## Certifications
+
+- **APICS CPIM** (Certified in Planning and Inventory Management): in progress, exam Spring 2027
+- **AWS Cloud Foundations**: AWS Academy, May 2025
+- **SOLIDWORKS Certified Associate** (Mechanical Design): May 2024
+- **USCG Master** (100 GRT), Towing & Sailing endorsements: valid 2009–2029
+
+## Tools and methods
+
+Excel (modeling, Power Query, Solver, pivot tables) · SQL · Python (pandas, scikit-learn) via AI-assisted development · Forecasting · Regression · Scenario modeling
+
+## Languages
+
+English (native) · Greek (basic, A2)

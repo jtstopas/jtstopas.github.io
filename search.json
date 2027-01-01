@@ -4,20 +4,76 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Welcome to the Projects page\nI recently completed an MS in Applied Business Analytics from Boston University (GPA: 3.71/4.00). Here are a few projects where I combined analytical thinking with hands-on operational experience to solve real problems.\n\nSTOPAS Example 1\nSTOPAS Example 2\nSTOPAS Example 3\nSTOPAS Example 4\nSTOPAS Example 5"
+    "text": "Academic projects in forecasting, regression, SQL and product design. Each link opens the original report or notebook."
+  },
+  {
+    "objectID": "projects.html#forecasting-and-regression",
+    "href": "projects.html#forecasting-and-regression",
+    "title": "Projects",
+    "section": "Forecasting and regression",
+    "text": "Forecasting and regression\n\n\nWeekly retail sales projection\nForecasting Trend models Academic project\nFitted linear, logarithmic and exponential trend models to 51 weeks of boxed-food sales, then re-fitted all three after removing nine outlier weeks and projected sales for weeks 79 to 83. The exponential model fits best on paper; the write-up recommends planning on the linear trend instead, given the short history, and checking actuals against it regularly.\nRead the report (PDF, 8 pages)\n\n\nTime-series analysis and advertising-mix regression\nRegression Time series Python Academic project\nTwo parts. The first works through a year of Boeing daily prices: 20- and 75-day moving averages, rolling volatility and quarterly resampling. The second regresses sales on web, bus-stop and newspaper advertising spend; adding a web × bus-stop interaction term lifts R² from 0.903 to 0.914.\nOpen the notebook (pandas, statsmodels)\n\n\nIncome regression on credit-card holder data\nRegression Model validation Python Academic project\nSimple and multiple linear regression on 1,319 credit-card holder records with a 60/40 train/test split. Checks multicollinearity (share vs. expenditure, r = 0.83) and reduces the model to age, dependents and major cards. The final R² is 0.18, and the write-up explains why the data cannot predict income well and what is missing.\nOpen the notebook (pandas, scikit-learn, statsmodels)"
+  },
+  {
+    "objectID": "projects.html#sql-data-preparation-and-design",
+    "href": "projects.html#sql-data-preparation-and-design",
+    "title": "Projects",
+    "section": "SQL, data preparation and design",
+    "text": "SQL, data preparation and design\n\n\nJob-postings salary benchmarking in SQL\nSQL Data cleaning Python Academic project\nCleaned a job-postings dataset of 72,476 rows and 131 columns down to 69,200 rows and 87 columns, loaded it into SQLite, and queried average salary ranges for finance, marketing and transportation industries. Missing-data profile charted with Plotly.\nOpen the notebook (polars, SQLite, Plotly)\n\n\nCountertop dishwasher: product design report\nCAD Bill of materials Academic project\nDesign report for a self-contained countertop dishwasher: concept, operation, assembly and materials, with CAD drawings of all 15 components, two sub-assemblies and their bills of materials.\nRead the report (PDF, 33 pages)"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "Proficient across multiple categories including Quantitative Analysis, Project Management, Technical Drawing [CAD/CAM], and Sales. Deep expertise of Building and Fabrication Trades acquired from decades of hands-on industrial experience. Skilled Captain with a demonstrated history working in the Maritime Industry.\n\nYou can view or download my CV here:\nView My CV"
+    "text": "Operator turned analyst. I ran field operations in marine response, agriculture, and construction before completing an MS in Applied Business Analytics at Boston University. I am working toward the APICS CPIM, with the exam in Spring 2027.\nI apply forecasting, regression, and scenario modeling to planning problems using Excel, SQL, and Python with AI-assisted development.\nDual U.S.–EU citizen, eligible to work in both without sponsorship.\nResume (PDF) LinkedIn Email"
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "About",
+    "section": "Experience",
+    "text": "Experience\n\nCaptain, Vessel Operations & Emergency Response\nTowBoatUS Boston · Greater Boston, MA · 2019 – 2026 (seasonal)\nMore than 1,000 on-water assistance responses as sole captain over seven seasons. On-scene risk and resource decisions in active emergencies, working daily with the Beverly and Salem harbormasters and coordinating with other North Shore harbormasters and the Coast Guard. Seasons worked concurrently with BS and MS studies.\n\n\nProduction Manager, Grove Operations\nArgo Groves LLC · LaBelle, FL · 2014 – 2020\nRan production for a 120+ acre, 10,000-tree citrus grove yielding over 1M lbs. annually, sold under juice contracts priced on fruit sugar content. Planned and purchased irrigation, spray, and fertilizer programs, tracked input and labor costs against seasonal budgets in Excel, and produced pre-contract crop estimates from sample-tree fruit counts. Designed and led the recovery plan after Hurricane Irma destroyed a critical crop.\n\n\nOwner, Builder & Designer\nDesign Build Preserve LLC · Seacoast, NH · 2007 – 2014\nFounded and ran a residential design-build business, handling estimating, procurement, scheduling, and client communication across concurrent projects.\n\n\nForeman, Carpenter\nPickering Marine Inc. · Seacoast, NH & Southern ME · 2001 – 2007\nLed crews of 3–4 on waterfront construction projects, managing logistics and equipment movement."
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About",
+    "section": "Education",
+    "text": "Education\n\nMS, Applied Business Analytics, Boston University, 2026. GPA 3.71 / 4.00. Coursework: Global Supply Chain, Forecasting, Data Mining, SQL, Optimization, Decision Analytics, Regression, Marketing Analytics.\nBS, Business Administration (Finance), University of Massachusetts Lowell, 2024. Magna Cum Laude. Certificate of Undergraduate Achievement in Computer Assisted Manufacturing, GPA 4.00.\nAS, Civil Technology (Surveying & Mapping), University of New Hampshire, 2005. Graduated with Honors."
+  },
+  {
+    "objectID": "about.html#certifications",
+    "href": "about.html#certifications",
+    "title": "About",
+    "section": "Certifications",
+    "text": "Certifications\n\nAPICS CPIM (Certified in Planning and Inventory Management): in progress, exam Spring 2027\nAWS Cloud Foundations: AWS Academy, May 2025\nSOLIDWORKS Certified Associate (Mechanical Design): May 2024\nUSCG Master (100 GRT), Towing & Sailing endorsements: valid 2009–2029"
+  },
+  {
+    "objectID": "about.html#tools-and-methods",
+    "href": "about.html#tools-and-methods",
+    "title": "About",
+    "section": "Tools and methods",
+    "text": "Tools and methods\nExcel (modeling, Power Query, Solver, pivot tables) · SQL · Python (pandas, scikit-learn) via AI-assisted development · Forecasting · Regression · Scenario modeling"
+  },
+  {
+    "objectID": "about.html#languages",
+    "href": "about.html#languages",
+    "title": "About",
+    "section": "Languages",
+    "text": "Languages\nEnglish (native) · Greek (basic, A2)"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Jason Theodore Stopas",
     "section": "",
-    "text": "Welcome to My GitHub page\nData-driven analyst with an MS in Applied Business Analytics (Boston University) and a proven history of leading critical operational decisions in maritime, agriculture, and construction settings. Brings rare combination of frontline operational leadership and advanced analytics. Experienced in Python, SQL, and Excel, with applied work in regression, forecasting, classification, and optimization. Strong communicator skilled at turning analytical findings into clear strategic direction for stakeholders and decision-makers. Dual U.S.–EU citizen targeting analytics and operations-focused roles across the U.S. and EU."
+    "text": "Business Operations | Forecasting | Demand & Supply Planning Analyst\n\nOperator turned analyst. Ran field operations in marine response, agriculture, and construction before completing an MS in Applied Business Analytics (Boston University); CPIM in progress, exam Spring 2027. Applies forecasting, regression, and scenario modeling to planning problems using Excel, SQL, and Python with AI-assisted development.\n\nView projects About me"
+  },
+  {
+    "objectID": "index.html#selected-work",
+    "href": "index.html#selected-work",
+    "title": "Jason Theodore Stopas",
+    "section": "Selected work",
+    "text": "Selected work\n\n\nWeekly retail sales projection\nForecasting Trend models\nThree trend models fitted to weekly boxed-food sales, re-fitted with outlier weeks removed, and a recommendation on which one to plan against.\nRead the report (PDF)\n\n\nAdvertising-mix regression\nRegression Time series Python\nSales regressed on web, bus-stop and newspaper advertising spend, plus moving-average and volatility analysis of a daily price series.\nOpen the notebook\n\n\nJob-postings salary benchmarking\nSQL Data cleaning Python\nA 72,000-row job-postings dataset cleaned, loaded into SQLite and queried for salary ranges by industry.\nOpen the notebook\n\n\n\nAll projects →"
   }
 ]

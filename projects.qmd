@@ -2,13 +2,63 @@
 title: "Projects"
 ---
 
-Welcome to the Projects page
+::: {.lead-in}
+Academic projects in forecasting, regression, SQL and product design. Each link opens the original report or notebook.
+:::
 
-I recently completed an MS in Applied Business Analytics from Boston University (GPA: 3.71/4.00).<br> 
-Here are a few projects where I combined analytical thinking with hands-on operational experience to solve real problems.
+## Forecasting and regression
 
-- [STOPAS Example 1](working_files/STOPAS_Example_1.html){target="_blank"}
-- [STOPAS Example 2](working_files/STOPAS_Example_2.html){target="_blank"}
-- [STOPAS Example 3](working_files/STOPAS_Example_3.html){target="_blank"}
-- [STOPAS Example 4](working_files/STOPAS_Example_4.pdf){target="_blank"}
-- [STOPAS Example 5](working_files/STOPAS_Example_5.pdf){target="_blank"}
+:::: {.cards .two}
+::: {.card-item .wide}
+### [Weekly retail sales projection](files/retail-sales-projection.pdf)
+
+[Forecasting]{.tag} [Trend models]{.tag} [Academic project]{.tag .plain}
+
+Fitted linear, logarithmic and exponential trend models to 51 weeks of boxed-food sales, then re-fitted all three after removing nine outlier weeks and projected sales for weeks 79 to 83. The exponential model fits best on paper; the write-up recommends planning on the linear trend instead, given the short history, and checking actuals against it regularly.
+
+[Read the report (PDF, 8 pages)](files/retail-sales-projection.pdf)
+:::
+
+::: {.card-item}
+### [Time-series analysis and advertising-mix regression](files/advertising-mix-regression.html)
+
+[Regression]{.tag} [Time series]{.tag} [Python]{.tag} [Academic project]{.tag .plain}
+
+Two parts. The first works through a year of Boeing daily prices: 20- and 75-day moving averages, rolling volatility and quarterly resampling. The second regresses sales on web, bus-stop and newspaper advertising spend; adding a web × bus-stop interaction term lifts R² from 0.903 to 0.914.
+
+[Open the notebook (pandas, statsmodels)](files/advertising-mix-regression.html)
+:::
+
+::: {.card-item}
+### [Income regression on credit-card holder data](files/income-regression.html)
+
+[Regression]{.tag} [Model validation]{.tag} [Python]{.tag} [Academic project]{.tag .plain}
+
+Simple and multiple linear regression on 1,319 credit-card holder records with a 60/40 train/test split. Checks multicollinearity (share vs. expenditure, r = 0.83) and reduces the model to age, dependents and major cards. The final R² is 0.18, and the write-up explains why the data cannot predict income well and what is missing.
+
+[Open the notebook (pandas, scikit-learn, statsmodels)](files/income-regression.html)
+:::
+::::
+
+## SQL, data preparation and design
+
+:::: {.cards .two}
+::: {.card-item}
+### [Job-postings salary benchmarking in SQL](files/job-postings-salary-sql.html)
+
+[SQL]{.tag} [Data cleaning]{.tag} [Python]{.tag} [Academic project]{.tag .plain}
+
+Cleaned a job-postings dataset of 72,476 rows and 131 columns down to 69,200 rows and 87 columns, loaded it into SQLite, and queried average salary ranges for finance, marketing and transportation industries. Missing-data profile charted with Plotly.
+
+[Open the notebook (polars, SQLite, Plotly)](files/job-postings-salary-sql.html)
+:::
+::: {.card-item}
+### [Countertop dishwasher: product design report](files/countertop-dishwasher-design.pdf)
+
+[CAD]{.tag} [Bill of materials]{.tag} [Academic project]{.tag .plain}
+
+Design report for a self-contained countertop dishwasher: concept, operation, assembly and materials, with CAD drawings of all 15 components, two sub-assemblies and their bills of materials.
+
+[Read the report (PDF, 33 pages)](files/countertop-dishwasher-design.pdf)
+:::
+::::
