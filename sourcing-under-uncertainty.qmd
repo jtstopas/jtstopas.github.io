@@ -1,0 +1,92 @@
+---
+title: "Choosing a supplier and order quantity under demand uncertainty"
+---
+
+::: {.case-meta}
+[Supply planning]{.tag} [Newsvendor model]{.tag} [Sensitivity analysis]{.tag} [Excel]{.tag} [Academic project · Boston University AD 680, Fall 2025]{.tag .plain}
+:::
+
+::: {.result-box}
+[Result]{.result-label}
+Of four suppliers, Japan gives the highest expected profit at every holding rate from 10% to 30%: $40,740 at 10% and $34,897 at 30%. The cheapest supplier is not the best one, and the supplier with the shortest lead time and most accurate forecast comes last.
+:::
+
+## The question
+
+A vendor will sell one item at a single event. There is one order and no chance to reorder. The forecast is 3,000 units at $32 each, and anything unsold goes to a discounter at $2.40.
+
+Four suppliers can make the item. They differ in unit cost, production yield and lead time. A longer lead time means ordering earlier, when the sales forecast is less accurate. Holding cost starts the day the order is placed, and the annual holding rate is not yet known.
+
+How many units should be ordered from each supplier, and which supplier gives the highest expected profit across holding rates of 10% to 30%?
+
+## Inputs
+
+::: {.table-wrap}
+| Supplier | Production yield | Net cost per unit | Lead time | Forecast CV | Standard deviation |
+|:--|--:|--:|--:|--:|--:|
+| Vietnam | 90% | $13.33 | 40 weeks | 0.375 | 1,125 units |
+| Japan | 100% | $14.00 | 35 weeks | 0.300 | 900 units |
+| Mexico | 90% | $15.56 | 25 weeks | 0.225 | 675 units |
+| Ohio | 95% | $17.89 | 15 weeks | 0.125 | 375 units |
+:::
+
+::: {.chart-note}
+Net cost is already adjusted for yield. Forecast CV is the coefficient of variation of the sales forecast at the time the order must be placed. Every supplier faces the same 3,000-unit forecast, $32 price and $2.40 salvage value.
+:::
+
+## Method
+
+A single-period (newsvendor) model with normally distributed demand, run once per supplier and holding rate:
+
+1. **Cost of being one unit short** = price − unit cost. **Cost of one unit left over** = unit cost − salvage value.
+2. **Holding cost per unit** = holding rate × unit cost × lead time ÷ 52, paid on every unit ordered.
+3. **Critical ratio** = (cost of being short − holding cost) ÷ (cost of being short + cost of being left over). This is the probability of not selling out that the order should aim for.
+4. **Order quantity** = the demand level at that probability: `NORM.INV(critical ratio, mean, standard deviation)`.
+5. **Expected profit** from the closed-form expression for normal demand, less holding cost on the quantity ordered.
+
+The model is repeated for holding rates from 10% to 30% in two-point steps: 11 rates × 4 suppliers.
+
+## Results
+
+::: {.chart}
+![](images/charts/sourcing-expected-profit.svg){fig-alt="Line chart of expected profit against annual holding rate for four suppliers. All four fall as the rate rises. Japan is highest at every rate, from $40,740 at 10% to $34,897 at 30%. Vietnam is second up to 18% and Mexico is second from 20%. Ohio is lowest throughout."}
+:::
+
+::: {.chart-note}
+Expected profit at the best order quantity for each supplier.
+:::
+
+::: {.table-wrap}
+| Holding rate | Vietnam | Japan | Mexico | Ohio |
+|:--|--:|--:|--:|--:|
+| **Order quantity (units)** | | | | |
+| 10% | 3,274 | 3,173 | 3,051 | 2,962 |
+| 20% | 3,174 | 3,100 | 3,008 | 2,945 |
+| 30% | 3,076 | 3,028 | 2,965 | 2,928 |
+| **Expected profit** | | | | |
+| 10% | $40,036 | $40,740 | $39,128 | $36,377 |
+| 20% | $36,731 | $37,784 | $36,861 | $34,853 |
+| 30% | $33,527 | $34,897 | $34,627 | $33,337 |
+:::
+
+## Reading the result
+
+**Japan leads across the whole range.** It pairs full yield and the second-lowest cost with a forecast that is moderately accurate by the time the order goes in.
+
+**The lowest unit cost does not win.** Vietnam is cheapest per unit, but its 40-week lead time brings the widest forecast error and the most holding cost. It starts in second place and drops to third once the holding rate reaches 20%.
+
+**The most accurate forecast does not win either.** Ohio has the shortest lead time and the tightest forecast, but at $17.89 a unit it gives up too much margin and is last at every rate. Its critical ratio is below 0.5 throughout, so its best order is below the 3,000-unit forecast.
+
+**The holding rate hits long lead times hardest.** Japan's lead over Mexico narrows from $1,612 at a 10% holding rate to $270 at 30%, and its lead over Ohio from $4,363 to $1,560.
+
+## Recommendation
+
+Source from Japan and order between about 3,030 and 3,170 units, depending on where the holding rate settles: 3,173 at 10%, 3,028 at 30%. If the holding rate turns out to be at the top of the range, Mexico is close enough to be a reasonable fallback.
+
+::: {.source-note}
+Academic project for AD 680 at Boston University, Fall 2025. The analysis was built in Excel; the chart is redrawn from the workbook results for this page.
+:::
+
+::: {.back-link}
+[← All projects](projects.qmd)
+:::

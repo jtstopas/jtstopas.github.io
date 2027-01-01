@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Annual cost of each inventory option</title><desc id="d">Holding all 40 configurations costs $9,504 a year in safety-stock holding. Holding 5 colours and printing logos in-house costs $2,541 in holding plus $11,978 in printing, $14,519 in total.</desc>
+<rect width="720" height="210" fill="#ffffff"/>
+<rect x="236" y="14" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="252.0" y="23.5" font-size="12" fill="#5b6770" text-anchor="start" font-weight="400">Safety-stock holding cost</text>
+<rect x="442" y="14" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="458.0" y="23.5" font-size="12" fill="#5b6770" text-anchor="start" font-weight="400">In-house printing cost</text>
+<line x1="236.0" y1="50" x2="236.0" y2="156" stroke="#e7e7e7" stroke-width="1"/>
+<text x="236.0" y="174.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">$0</text>
+<line x1="336.0" y1="50" x2="336.0" y2="156" stroke="#e7e7e7" stroke-width="1"/>
+<text x="336.0" y="174.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">$4K</text>
+<line x1="436.0" y1="50" x2="436.0" y2="156" stroke="#e7e7e7" stroke-width="1"/>
+<text x="436.0" y="174.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">$8K</text>
+<line x1="536.0" y1="50" x2="536.0" y2="156" stroke="#e7e7e7" stroke-width="1"/>
+<text x="536.0" y="174.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">$12K</text>
+<line x1="636.0" y1="50" x2="636.0" y2="156" stroke="#e7e7e7" stroke-width="1"/>
+<text x="636.0" y="174.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">$16K</text>
+<text x="436.0" y="196.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">Annual cost</text>
+<text x="224.0" y="74.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="400">Hold all 40 configurations</text>
+<path d="M236.0,58.0 h233.6 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-233.6 z" fill="#257de0"/>
+<text x="245.0" y="74.0" font-size="11.5" fill="#ffffff" text-anchor="start" font-weight="600">$9,504</text>
+<text x="224.0" y="126.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="400">Hold 5 colours, print logos in-house</text>
+<rect x="236.0" y="110.0" width="61.5" height="24" fill="#257de0"/>
+<text x="245.0" y="126.0" font-size="11.5" fill="#ffffff" text-anchor="start" font-weight="600">$2,541</text>
+<path d="M299.5,110.0 h295.4 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-295.4 z" fill="#f47230"/>
+<text x="308.5" y="126.0" font-size="11.5" fill="#ffffff" text-anchor="start" font-weight="600">$11,978</text>
+<text x="607.0" y="126.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="600">$14,519</text>
+<line x1="236.0" y1="50" x2="236.0" y2="156" stroke="#5b6770" stroke-width="1"/>
+</svg>

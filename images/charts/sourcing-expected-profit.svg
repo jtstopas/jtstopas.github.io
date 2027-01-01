@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Expected profit by supplier across holding rates</title><desc id="d">Expected profit falls for all four suppliers as the annual holding rate rises from 10% to 30%. Japan is highest at every rate. Vietnam is second up to 18% and Mexico is second from 20%. Ohio is lowest throughout.</desc>
+<rect width="720" height="420" fill="#ffffff"/>
+<line x1="64" y1="20" x2="80" y2="20" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="72" cy="20" r="3.5" fill="#257de0"/>
+<text x="86.0" y="24.0" font-size="12" fill="#5b6770" text-anchor="start" font-weight="400">Vietnam</text>
+<line x1="160" y1="20" x2="176" y2="20" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="168" cy="20" r="3.5" fill="#f47230"/>
+<text x="182.0" y="24.0" font-size="12" fill="#5b6770" text-anchor="start" font-weight="400">Japan</text>
+<line x1="256" y1="20" x2="272" y2="20" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="264" cy="20" r="3.5" fill="#00b894"/>
+<text x="278.0" y="24.0" font-size="12" fill="#5b6770" text-anchor="start" font-weight="400">Mexico</text>
+<line x1="352" y1="20" x2="368" y2="20" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="360" cy="20" r="3.5" fill="#f2a600"/>
+<text x="374.0" y="24.0" font-size="12" fill="#5b6770" text-anchor="start" font-weight="400">Ohio</text>
+<line x1="64" y1="364.0" x2="624" y2="364.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="368.0" font-size="11" fill="#5b6770" text-anchor="end" font-weight="400">$32K</text>
+<line x1="64" y1="301.6" x2="624" y2="301.6" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="305.6" font-size="11" fill="#5b6770" text-anchor="end" font-weight="400">$34K</text>
+<line x1="64" y1="239.2" x2="624" y2="239.2" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="243.2" font-size="11" fill="#5b6770" text-anchor="end" font-weight="400">$36K</text>
+<line x1="64" y1="176.8" x2="624" y2="176.8" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="180.8" font-size="11" fill="#5b6770" text-anchor="end" font-weight="400">$38K</text>
+<line x1="64" y1="114.4" x2="624" y2="114.4" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="118.4" font-size="11" fill="#5b6770" text-anchor="end" font-weight="400">$40K</text>
+<line x1="64" y1="52.0" x2="624" y2="52.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="56.0" font-size="11" fill="#5b6770" text-anchor="end" font-weight="400">$42K</text>
+<text x="64.0" y="382.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">10%</text>
+<text x="204.0" y="382.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">15%</text>
+<text x="344.0" y="382.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">20%</text>
+<text x="484.0" y="382.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">25%</text>
+<text x="624.0" y="382.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">30%</text>
+<text x="344.0" y="408.0" font-size="11" fill="#5b6770" text-anchor="middle" font-weight="400">Annual holding rate</text>
+<text x="16.0" y="38.0" font-size="11" fill="#5b6770" text-anchor="start" font-weight="400">Expected profit</text>
+<polyline points="64.0,113.3 120.0,134.1 176.0,154.9 232.0,175.5 288.0,196.0 344.0,216.4 400.0,236.6 456.0,256.8 512.0,276.8 568.0,296.6 624.0,316.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,91.3 120.0,109.9 176.0,128.4 232.0,146.9 288.0,165.3 344.0,183.5 400.0,201.7 456.0,219.8 512.0,237.8 568.0,255.8 624.0,273.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,141.6 120.0,155.8 176.0,170.0 232.0,184.2 288.0,198.3 344.0,212.3 400.0,226.3 456.0,240.3 512.0,254.3 568.0,268.2 624.0,282.0" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,227.4 120.0,237.0 176.0,246.5 232.0,256.0 288.0,265.5 344.0,275.0 400.0,284.5 456.0,294.0 512.0,303.4 568.0,312.9 624.0,322.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="631.0" y1="273.6" x2="644.0" y2="268.7" stroke="#5b6770" stroke-width="1"/>
+<circle cx="624.0" cy="273.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="648.0" y="272.7" font-size="12" fill="#1f2933" text-anchor="start" font-weight="600">Japan</text>
+<line x1="631.0" y1="282.0" x2="644.0" y2="285.7" stroke="#5b6770" stroke-width="1"/>
+<circle cx="624.0" cy="282.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="648.0" y="289.7" font-size="12" fill="#1f2933" text-anchor="start" font-weight="600">Mexico</text>
+<line x1="631.0" y1="316.4" x2="644.0" y2="311.4" stroke="#5b6770" stroke-width="1"/>
+<circle cx="624.0" cy="316.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="648.0" y="315.4" font-size="12" fill="#1f2933" text-anchor="start" font-weight="600">Vietnam</text>
+<line x1="631.0" y1="322.3" x2="644.0" y2="328.4" stroke="#5b6770" stroke-width="1"/>
+<circle cx="624.0" cy="322.3" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="648.0" y="332.4" font-size="12" fill="#1f2933" text-anchor="start" font-weight="600">Ohio</text>
+</svg>

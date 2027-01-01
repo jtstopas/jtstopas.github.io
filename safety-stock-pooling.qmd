@@ -1,0 +1,105 @@
+---
+title: "Safety stock and risk pooling: stock 40 configurations or 5 colours?"
+---
+
+::: {.case-meta}
+[Inventory planning]{.tag} [Safety stock]{.tag} [Risk pooling]{.tag} [Excel]{.tag} [Academic project · Boston University AD 680, Fall 2025]{.tag .plain}
+:::
+
+::: {.result-box}
+[Result]{.result-label}
+Holding five blank colours and printing logos to order cuts safety stock by 73%, from 3,442 units to 920. But in-house printing at $0.55 a unit costs more than the inventory it saves, so the pooled option comes out $5,014 a year more expensive. It only pays if printing falls below about $0.32 a unit.
+:::
+
+## The question
+
+An online store plans to sell one product in five colours, each printed with one of eight university logos. That makes 40 configurations. The supplier is offshore with a 12-week lead time, and orders are placed once a week.
+
+There are two ways to hold the inventory:
+
+1. **Finished goods.** Stock all 40 configurations with the logo printed by the supplier. Every order ships immediately.
+2. **Postponement.** Stock the five colours blank and print the logo in-house after the customer orders. The supplier's price does not drop, and printing costs $0.55 a unit.
+
+Which option costs less per year at a 99% fill rate?
+
+## Inputs
+
+| Input | Value |
+|:--|:--|
+| Review period | 1 week |
+| Supplier lead time | 12 weeks |
+| Protection interval (review + lead time) | 13 weeks |
+| Target fill rate | 99% |
+| Annual holding rate | 15% of unit cost |
+| Unit cost | $17 to $20, by colour |
+| In-house printing cost | $0.55 a unit |
+| Forecast demand | 419 units a week across all 40 configurations |
+| Forecast variability | Coefficient of variation about 0.40 for each configuration |
+
+## Method
+
+For each stocked item:
+
+1. **Demand over the protection interval.** Mean demand is 13 × the weekly mean. Weekly demand is assumed perfectly correlated from week to week, so the standard deviation also scales by 13 rather than by √13.
+2. **Safety factor.** Compute (1 − fill rate) ÷ coefficient of variation and look up the matching safety factor *k* in a unit normal loss table.
+3. **Safety stock** = *k* × standard deviation over the interval.
+4. **Annual holding cost** = safety stock × unit cost × 15%.
+
+For the pooled option, each colour's demand is the sum of its eight logo demands. Demand is independent across customers, so the standard deviations combine as the square root of the sum of squares. That is where the saving comes from: the coefficient of variation falls from about 0.40 for a single configuration to about 0.15 for a colour, and the safety factor falls from about 1.57 to about 1.12.
+
+Printing cost for the pooled option is annual forecast demand, 21,778 units, × $0.55.
+
+## Results
+
+::: {.chart}
+![](images/charts/pooling-annual-cost.svg){fig-alt="Bar chart of annual cost. Holding all 40 configurations: $9,504 in safety-stock holding cost. Holding 5 colours and printing logos in-house: $2,541 in holding cost plus $11,978 in printing, $14,519 in total."}
+:::
+
+::: {.chart-note}
+Annual cost of each option. Only safety-stock holding and printing are compared.
+:::
+
+::: {.table-wrap .total-row}
+| Colour | Unit cost | Safety stock, 40 configurations | Safety stock, 5 colours | Holding cost, 40 configurations | Holding cost, 5 colours | Printing cost |
+|:--|--:|--:|--:|--:|--:|--:|
+| Red | $20 | 720 | 193 | $2,161 | $579 | $2,500 |
+| Blue | $18 | 685 | 181 | $1,850 | $488 | $2,408 |
+| White | $17 | 660 | 177 | $1,682 | $452 | $2,282 |
+| Green | $18 | 759 | 199 | $2,050 | $537 | $2,625 |
+| Gray | $19 | 617 | 170 | $1,760 | $486 | $2,162 |
+| Total | | 3,442 | 920 | $9,504 | $2,541 | $11,978 |
+:::
+
+::: {.chart-note}
+Safety stock in units; costs per year. Rows are rounded, so a column can differ from its total by a unit.
+:::
+
+## Reading the result
+
+Pooling does what it should. Five pooled items need 920 units of safety stock where 40 separate items need 3,442, and the holding cost drops by $6,963 a year.
+
+The printing bill is larger than that saving. At $0.55 a unit on 21,778 units a year, printing adds $11,978, which leaves the pooled option $5,014 a year behind.
+
+The decision turns on one number. The holding cost of the 40-configuration option does not depend on printing, so the two options cost the same where the printing bill equals the holding saving: at about $0.32 a unit.
+
+::: {.chart}
+![](images/charts/pooling-breakeven.svg){fig-alt="Line chart of the 5-colour option's total annual cost against printing cost per unit. The line crosses the $9,504 cost of holding all 40 configurations at about $0.32 a unit. At the quoted $0.55 a unit the cost is $14,519."}
+:::
+
+::: {.chart-note}
+Total annual cost of the 5-colour option as printing cost changes, against the fixed cost of holding all 40 configurations.
+:::
+
+The printing premium is paid on every unit sold, so it grows in step with volume.
+
+## Recommendation
+
+At the quoted printing cost, hold finished goods in all 40 configurations. Postponement becomes the cheaper option only if in-house printing can be brought below about $0.32 a unit. It does have value the cost comparison leaves out: control over the logos, and 5 items to manage instead of 40.
+
+::: {.source-note}
+Academic project for AD 680 at Boston University, Fall 2025. The analysis was built in Excel; the charts are redrawn from the workbook results for this page.
+:::
+
+::: {.back-link}
+[← All projects](projects.qmd)
+:::

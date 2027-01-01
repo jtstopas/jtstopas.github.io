@@ -44,6 +44,26 @@ Operator turned analyst. Ran field operations in marine response, agriculture, a
 
 :::: {.cards}
 ::: {.card-item}
+### [Safety stock and risk pooling](safety-stock-pooling.qmd)
+
+[Inventory planning]{.tag} [Safety stock]{.tag}
+
+Stock 40 finished configurations or 5 blank colours? Pooling cuts safety stock by 73%, but the printing it requires costs more than it saves.
+
+[Read the case study](safety-stock-pooling.qmd)
+:::
+
+::: {.card-item}
+### [Supplier choice under demand uncertainty](sourcing-under-uncertainty.qmd)
+
+[Supply planning]{.tag} [Newsvendor model]{.tag}
+
+Order quantity and expected profit for four suppliers across a range of holding rates. The cheapest supplier is not the best one.
+
+[Read the case study](sourcing-under-uncertainty.qmd)
+:::
+
+::: {.card-item}
 ### [Weekly retail sales projection](files/retail-sales-projection.pdf)
 
 [Forecasting]{.tag} [Trend models]{.tag}
@@ -51,26 +71,6 @@ Operator turned analyst. Ran field operations in marine response, agriculture, a
 Three trend models fitted to weekly boxed-food sales, re-fitted with outlier weeks removed, and a recommendation on which one to plan against.
 
 [Read the report (PDF)](files/retail-sales-projection.pdf)
-:::
-
-::: {.card-item}
-### [Advertising-mix regression](files/advertising-mix-regression.html)
-
-[Regression]{.tag} [Time series]{.tag} [Python]{.tag}
-
-Sales regressed on web, bus-stop and newspaper advertising spend, plus moving-average and volatility analysis of a daily price series.
-
-[Open the notebook](files/advertising-mix-regression.html)
-:::
-
-::: {.card-item}
-### [Job-postings salary benchmarking](files/job-postings-salary-sql.html)
-
-[SQL]{.tag} [Data cleaning]{.tag} [Python]{.tag}
-
-A 72,000-row job-postings dataset cleaned, loaded into SQLite and queried for salary ranges by industry.
-
-[Open the notebook](files/job-postings-salary-sql.html)
 :::
 ::::
 

@@ -3,8 +3,32 @@ title: "Projects"
 ---
 
 ::: {.lead-in}
-Academic projects in forecasting, regression, SQL and product design. Each link opens the original report or notebook.
+Academic projects in supply planning, forecasting, regression, SQL and product design.
 :::
+
+## Demand and supply planning
+
+:::: {.cards .two}
+::: {.card-item}
+### [Safety stock and risk pooling](safety-stock-pooling.qmd)
+
+[Inventory planning]{.tag} [Safety stock]{.tag} [Excel]{.tag} [Academic project]{.tag .plain}
+
+Should a store stock 40 finished configurations or 5 blank colours and print logos to order? Pooling cuts safety stock by 73%, but at $0.55 a unit the printing costs more than the inventory it saves. Break-even is about $0.32 a unit.
+
+[Read the case study](safety-stock-pooling.qmd)
+:::
+
+::: {.card-item}
+### [Supplier choice under demand uncertainty](sourcing-under-uncertainty.qmd)
+
+[Supply planning]{.tag} [Newsvendor model]{.tag} [Excel]{.tag} [Academic project]{.tag .plain}
+
+Order quantity and expected profit for four suppliers with different costs, yields and lead times, tested across holding rates of 10% to 30%. One supplier leads at every rate, and it is neither the cheapest nor the fastest.
+
+[Read the case study](sourcing-under-uncertainty.qmd)
+:::
+::::
 
 ## Forecasting and regression
 
